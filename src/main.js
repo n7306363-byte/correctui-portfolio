@@ -306,7 +306,7 @@ const ab = $('#ab');
 function updAb(p) {
   const a = smo(.855, .88, p) * (1 - smo(.935, .955, p));
   ab.style.opacity = a; ab.style.visibility = a > .01 ? 'visible' : 'hidden'; ab.style.pointerEvents = a > .6 ? 'auto' : 'none';
-  ab.style.setProperty('--t', (1 - a).toFixed(3));
+  ab.style.setProperty('--t', (1 - a).toFixed(3)); document.body.classList.toggle('inab', a > .5);
 }
 /* ---------- hero lens ---------- */
 const hero = $('#hero'); let hmx = 0, hmy = 0, shx = 0, shy = 0;
