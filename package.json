@@ -1,0 +1,16 @@
+{
+  "name": "correctui-portfolio",
+  "version": "1.0.0",
+  "description": "CorrectUI portfolio, 3D scroll journey",
+  "main": "src/main.js",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=iife --outfile=app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.170.0"
+  }
+}
