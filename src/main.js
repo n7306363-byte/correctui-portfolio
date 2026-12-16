@@ -272,11 +272,14 @@ document.querySelectorAll('#sv [data-go],#ab [data-go],#hero [data-go]').forEach
 let svOn = false;
 const stgs = [...document.querySelectorAll('.stg')];
 function fitStg() { stgs.forEach((s) => { const r = s.parentElement; if (r.clientWidth) s.style.setProperty('--k', Math.min(r.clientWidth / 1090, r.clientHeight / 560)); }); }
-addEventListener('resize', fitStg);
+const scls = [...document.querySelectorAll('#sv .scl')];
+function fitScl() { scls.forEach((c) => { if (!c.clientHeight) return; c.classList.remove('c1', 'c2', 'c3', 'c4');
+  for (const k of ['c1', 'c2', 'c3', 'c4']) { if (c.scrollHeight <= c.clientHeight + 1) break; c.classList.add(k); } }); }
+addEventListener('resize', () => { fitStg(); fitScl(); }); document.fonts && document.fonts.ready.then(() => fitScl());
 function updSv(p) {
   const a = smo(.5, .535, p) * (1 - smo(.83, .855, p));
   document.body.classList.toggle('insv', a > .02); sv.style.opacity = a; sv.style.visibility = a > .01 ? 'visible' : 'hidden'; sv.style.pointerEvents = a > .6 ? 'auto' : 'none';
-  if (a <= .01) return; fitStg();
+  if (a <= .01) return; fitStg(); if (!scls.fitted) { fitScl(); scls.fitted = 1; }
   const t = Math.min(1, Math.max(0, (p - .545) / (.8 - .545))), N = svCards.length;
   const step = svCards[0].offsetWidth + (innerWidth < 820 ? 40 : 40);
   tr.style.transform = `translate3d(${t * step * (N - 1)}px,0,0)`;
