@@ -274,6 +274,42 @@ body.inhero .hud,body.inhero #rail{opacity:0!important;pointer-events:none!impor
 .ds .tyc i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.22)}
 .ds .tyc .cs{display:flex;gap:10px;margin-top:8px}.ds .tyc u{width:50px;height:24px;border-radius:8px;background:#38383e;border:1.5px solid rgba(255,255,255,.18)}.ds .tyc u.g{background:linear-gradient(90deg,#9d7bff,#d66bff);border:0}
 @media (prefers-reduced-motion:reduce){.ds .sw{animation:none}}
+.db .win{overflow:hidden}
+.db .sb{position:absolute;left:0;top:0;bottom:0;width:118px;border-right:2px solid rgba(255,255,255,.1);padding:30px 0 0 28px;display:flex;flex-direction:column;gap:30px}
+.db .sb .lg{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#9d7bff,#d66bff);box-shadow:0 10px 30px rgba(157,123,255,.45);margin-bottom:6px}
+.db .sb i{display:block;width:58px;height:12px;border-radius:6px;background:rgba(255,255,255,.18);position:relative;left:6px}
+.db .sb i.on{outline:2px solid rgba(180,130,255,.7);outline-offset:9px;background:rgba(214,107,255,.75)}
+.db .win>i{position:absolute;border-radius:9px}
+.db .t1{left:150px;top:36px;width:170px;height:16px;background:rgba(255,255,255,.8)}
+.db .t2{left:150px;top:64px;width:105px;height:8px;background:rgba(255,255,255,.25)}
+.db .t3{left:470px;top:32px;width:150px;height:38px;border-radius:19px!important;border:2px solid rgba(255,255,255,.15)}
+.db .kp{position:absolute;top:100px;width:150px;height:104px;border-radius:18px;border:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035);padding:16px 18px;font-family:'Ploni',sans-serif}
+.db .kp.ds{border-style:dashed}
+.db .kp span{display:block;font-size:16px;color:rgba(255,255,255,.65)}.db .kp strong{display:block;margin-top:6px;font-size:36px;font-weight:500;color:#fff}
+.db .ch{position:absolute;left:150px;top:222px;width:465px;height:212px;border-radius:20px;border:2px solid rgba(255,255,255,.1);overflow:hidden}
+.db .ch svg{position:absolute;left:10px;top:10px}
+.db .bars{position:absolute;left:22px;right:22px;bottom:18px;display:flex;align-items:flex-end;justify-content:space-between}
+.db .bars i{width:24px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,rgba(157,123,255,.55),rgba(90,60,170,.18));transform-origin:bottom;animation:bgr 5s cubic-bezier(.3,.7,.2,1) var(--d) infinite}
+.db .bars i.hot{background:linear-gradient(180deg,#d66bff,#9d7bff);box-shadow:0 0 24px rgba(214,107,255,.6)}
+@keyframes bgr{0%{transform:scaleY(.15)}25%,100%{transform:scaleY(1)}}
+.db .cmp{padding:22px 22px;display:flex;flex-direction:column;gap:14px;font-family:'Ploni',sans-serif}
+.db .cmp span,.db .act span,.db .flw span{font-size:19px;color:rgba(255,255,255,.72)}
+.db .cmp>i{display:flex;align-items:center;justify-content:center;height:44px;border-radius:12px}
+.db .cmp u{display:block;height:8px;width:84px;border-radius:4px;background:rgba(255,255,255,.3)}
+.db .cmp .b1{background:linear-gradient(90deg,#9d7bff,#d66bff)}.db .cmp .b1 u{background:#fff}
+.db .cmp .b2{border:2px solid rgba(255,255,255,.2)}.db .cmp .b2.in{justify-content:flex-start;padding-left:18px}
+.db .cmp .row{display:flex;align-items:center;gap:16px}.db .cmp .row u{width:92px}
+.db .cmp .tgl{width:70px;height:36px;border-radius:18px;background:linear-gradient(90deg,#9d7bff,#d66bff);position:relative}.db .cmp .tgl:after{content:"";position:absolute;right:5px;top:5px;width:26px;height:26px;border-radius:50%;background:#fff}
+.db .cmp .cb{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#9d7bff,#d66bff);position:relative}.db .cmp .cb:after{content:"";position:absolute;left:13px;top:7px;width:8px;height:15px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.db .act{padding:18px 22px;font-family:'Ploni',sans-serif;transform:rotate(4deg);animation:actf 6s ease-in-out infinite}
+.db .act strong{display:block;font-size:42px;font-weight:500;color:#fff;margin:4px 0 12px}
+.db .act i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.12)}.db .act u{display:block;height:100%;width:86%;border-radius:4px;background:linear-gradient(90deg,#9d7bff,#d66bff);box-shadow:0 0 14px rgba(214,107,255,.6)}
+@keyframes actf{50%{transform:rotate(3deg) translateY(-8px)}}
+.db .flw{padding:20px 22px;font-family:'Ploni',sans-serif}
+.db .flw .st{display:flex;align-items:center;margin-top:24px}.db .flw .st i{width:40px;height:46px;border-radius:12px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);flex:none}
+.db .flw .st b{flex:1;border-top:3px dotted rgba(255,255,255,.4);margin:0 6px}
+.db .flw .st i.ok{background:linear-gradient(135deg,#9d7bff,#d66bff);border:0;position:relative}.db .flw .st i.ok:after{content:"";position:absolute;left:15px;top:11px;width:8px;height:16px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){.db .bars i,.db .act{animation:none}}
 </style>
 </head>
 <body class="lock">
@@ -312,9 +348,20 @@ body.inhero .hud,body.inhero #rail{opacity:0!important;pointer-events:none!impor
 <g fill="#111" stroke="#fff" stroke-width="3"><rect x="223" y="111" width="18" height="18"/><rect x="81" y="161" width="18" height="18"/><rect x="223" y="211" width="18" height="18"/><rect x="161" y="81" width="18" height="18"/></g>
 <path class="pen" d="M296 60 l26 -40 l18 12 l-26 40 z M296 60 l-6 18 l14 -9" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg></div>
 <div class="tyc fl2" style="left:885px;top:240px;width:250px;height:262px"><strong>Aa</strong><span>Ploni</span><i style="width:180px"></i><i style="width:120px"></i><div class="cs"><u></u><u class="g"></u></div></div>
-</div></div></article><article class="sc"><div class="scl"><div class="num">03</div><div class="lb">לבנות</div><h3>פיתוח</h3><div class="it2">Build &amp; ship</div><p>פיתוח מערכות ואתרים הוא תהליך של הקמת מוצר חדש או שדרוג מערכת או אתר קיימים. התהליך כולל את כל השלבים הדרושים ליצירת מערכת מחשוב מלאה, כולל מיפוי דרישות המשתמשים, תכנון המערכת, פיתוח ובדיקת התוכנה.</p><div class="meta"><span>מה כלול</span><b>תכנון · פיתוח ובדיקות · ביצועים ו-SEO</b></div><div class="btns"><button class="bt" type="button" data-go="4">+ רוצים את זה? <i></i>↗</button><button class="bt w" type="button" data-go="1">ראו עבודות <i></i>↗</button></div></div><div class="scr" aria-hidden="true"><div class="stg"><div class="gw back" style="left:312px;top:98px;width:622px;height:497px"></div><div class="gw" style="left:251px;top:138px;width:656px;height:456px;"></div><i class="d" style="left:285px;top:170px"></i><i class="d" style="left:311px;top:170px"></i><i class="d" style="left:337px;top:170px"></i><i class="url" style="left:385px;top:160px;width:328.0px"><b></b></i><i class="hl" style="left:251px;top:218px;width:656px"></i><i class="cl" style="left:320px;top:250px;width:150px;background:#9d7bff;animation-delay:0.0s"></i><i class="cl" style="left:354px;top:296px;width:250px;background:#d66bff;animation-delay:0.35s"></i><i class="cl" style="left:354px;top:342px;width:200px;background:rgba(255,255,255,.7);animation-delay:0.7s"></i><i class="cl" style="left:320px;top:388px;width:110px;background:#9d7bff;animation-delay:1.0499999999999998s"></i><i class="cl" style="left:354px;top:434px;width:230px;background:#d66bff;animation-delay:1.4s"></i><i class="cl" style="left:320px;top:480px;width:170px;background:rgba(255,255,255,.4);animation-delay:1.75s"></i>
-<div class="fcard fl1" style="left:101px;top:440px;width:250px;height:140px"><span>Build</span><div class="chip">✓ עבר בדיקות</div><div class="tg"><i style="width:160px"></i></div></div>
-<div class="fcard fl2" style="left:770px;top:330px;width:270px;height:170px"><span>Responsive</span><div class="dv"><i></i><i></i><i></i></div></div></div></div></article></div></div><div id="sprog"><i class="on"></i><i></i><i></i></div></section>
+</div></div></article><article class="sc"><div class="scl"><div class="num">03</div><div class="lb">לבנות</div><h3>פיתוח</h3><div class="it2">Build &amp; ship</div><p>פיתוח מערכות ואתרים הוא תהליך של הקמת מוצר חדש או שדרוג מערכת או אתר קיימים. התהליך כולל את כל השלבים הדרושים ליצירת מערכת מחשוב מלאה, כולל מיפוי דרישות המשתמשים, תכנון המערכת, פיתוח ובדיקת התוכנה.</p><div class="meta"><span>מה כלול</span><b>תכנון · פיתוח ובדיקות · ביצועים ו-SEO</b></div><div class="btns"><button class="bt" type="button" data-go="4">+ רוצים את זה? <i></i>↗</button><button class="bt w" type="button" data-go="1">ראו עבודות <i></i>↗</button></div></div><div class="scr" aria-hidden="true"><div class="stg db">
+<div class="gw win" style="left:370px;top:110px;width:640px;height:460px">
+<div class="sb"><b class="lg"></b><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div>
+<i class="t1"></i><i class="t2"></i><i class="t3"></i>
+<div class="kp" style="left:150px"><span>Users</span><strong>2.4k</strong></div>
+<div class="kp ds" style="left:315px"></div>
+<div class="kp" style="left:480px"><span>Conversions</span><strong>312</strong></div>
+<div class="ch"><div class="bars"><i class="" style="height:60px;--d:0.0s"></i><i class="" style="height:90px;--d:0.07s"></i><i class="" style="height:70px;--d:0.14s"></i><i class="" style="height:120px;--d:0.21000000000000002s"></i><i class="" style="height:100px;--d:0.28s"></i><i class="" style="height:150px;--d:0.35000000000000003s"></i><i class="" style="height:130px;--d:0.42000000000000004s"></i><i class="hot" style="height:190px;--d:0.49000000000000005s"></i><i class="" style="height:160px;--d:0.56s"></i><i class="" style="height:140px;--d:0.6300000000000001s"></i></div><svg width="440" height="190" viewBox="0 0 440 190"><path d="M10 160 L60 140 L110 145 L160 120 L210 100 L260 98 L310 75 L360 60 L430 30" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="9 9" stroke-linecap="round"/></svg></div>
+</div>
+<div class="gw cmp fl1" style="left:150px;top:200px;width:230px;height:330px"><span>Components</span><i class="b1"><u></u></i><i class="b2"><u></u></i><div class="row"><i class="tgl"></i><u></u></div><div class="row"><i class="cb"></i><u style="width:110px"></u></div><i class="b2 in"><u style="width:70px"></u></i></div>
+<div class="gw act" style="left:780px;top:250px;width:190px;height:130px"><span>Activation</span><strong>86%</strong><i><u></u></i></div>
+<svg class="cur" style="left:925px;top:345px" width="52" height="56" viewBox="0 0 52 56"><path d="M4 3 L4 40 L14 31 L21 47 L29 43 L22 28 L36 28 Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg>
+<div class="gw flw fl2" style="left:930px;top:440px;width:210px;height:150px"><span>Flow</span><div class="st"><i></i><b></b><i></i><b></b><i class="ok"></i></div></div>
+</div></div></article></div></div><div id="sprog"><i class="on"></i><i></i><i></i></div></section>
 <section id="hero" aria-label="פתיחה"><div class="hz"><i class="hx"></i><i class="hg"></i></div><span class="fr l"></span><span class="fr r"></span>
 <div class="hl hand" id="hhand"><img src="img/hand.webp" alt="" width="1793" height="932"><div class="lit"><i class="l1"></i><i class="l2"></i><b></b></div></div>
 <div class="hl star" id="hstar"><i class="glow"></i><div class="sw"><img src="img/star.webp" alt="" width="900" height="888"></div></div>
