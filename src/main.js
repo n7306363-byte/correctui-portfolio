@@ -293,18 +293,29 @@ function updCt(p) {
   ct.style.opacity = a; ct.style.visibility = a > .01 ? 'visible' : 'hidden'; ct.style.pointerEvents = a > .6 ? 'auto' : 'none';
   ct.style.setProperty('--t', (1 - a).toFixed(3)); document.body.classList.toggle('inct', a > .3);
 }
-$('#cform').addEventListener('submit', (e) => {
-  e.preventDefault(); const f = e.target, err = $('#cferr'); const name = f.name.value.trim(), phone = f.phone.value.trim();
+const MAIL_TO = 'n7306363@gmail.com';
+$('#cform').addEventListener('submit', async (e) => {
+  e.preventDefault(); const f = e.target, err = $('#cferr'); const name = f.name.value.trim(), phone = f.phone.value.trim(), email = f.email.value.trim();
   f.name.classList.toggle('bad', !name); const okPhone = phone.replace(/[^0-9]/g, '').length >= 9; f.phone.classList.toggle('bad', !okPhone);
-  if (!name || !okPhone) { err.textContent = !name ? 'נא למלא שם.' : 'נא למלא מספר טלפון תקין.'; (!name ? f.name : f.phone).focus(); return; }
+  const okMail = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); f.email.classList.toggle('bad', !okMail);
+  if (!name || !okPhone || !okMail) { err.textContent = !name ? 'נא למלא שם.' : !okPhone ? 'נא למלא מספר טלפון תקין.' : 'כתובת האימייל לא תקינה.'; (!name ? f.name : !okPhone ? f.phone : f.email).focus(); return; }
   err.textContent = '';
   const types = [...f.querySelectorAll('input[name=t]:checked')].map((x) => x.value);
-  const lines = ['היי ניר, הגעתי מהאתר של CorrectUI.', `שם: ${name}`, `טלפון: ${phone}`];
-  if (f.email.value.trim()) lines.push(`אימייל: ${f.email.value.trim()}`);
-  if (types.length) lines.push(`על מה נדבר: ${types.join(', ')}`);
-  if (f.msg.value.trim()) lines.push('', f.msg.value.trim());
-  window.open('https://wa.me/972527306363?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  const data = { 'שם': name, 'טלפון': phone, 'אימייל': email || '-', 'על מה נדבר': types.join(', ') || '-', 'הודעה': f.msg.value.trim() || '-',
+    _subject: `פנייה חדשה מהאתר: ${name}`, _template: 'table', _captcha: 'false' };
+  if (email) data._replyto = email;
+  const btn = f.querySelector('.sub'), lbl = btn.querySelector('.sl'); btn.disabled = true; lbl.textContent = 'שולח...';
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/' + MAIL_TO, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.success === false || j.success === 'false') throw new Error(j.message || r.status);
+    f.classList.add('sent'); $('#cok').hidden = false; f.reset();
+  } catch (x) {
+    const body = Object.entries(data).filter(([k]) => !k.startsWith('_')).map(([k, v]) => `${k}: ${v}`).join('\n');
+    err.innerHTML = 'השליחה לא הצליחה. אפשר <a href="mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body) + '">לשלוח במייל</a> או בוואטסאפ.';
+  } finally { btn.disabled = false; lbl.textContent = 'שליחה'; }
 });
+$('#cagain').addEventListener('click', () => { const f = $('#cform'); f.classList.remove('sent'); $('#cok').hidden = true; });
 const ab = $('#ab');
 function updAb(p) {
   const a = smo(.855, .88, p) * (1 - smo(.935, .955, p));
