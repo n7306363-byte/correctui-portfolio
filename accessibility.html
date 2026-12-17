@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>הצהרת נגישות | CorrectUI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="הצהרת נגישות — CorrectUI, ניר מימון">
+<link rel="icon" href="img/logo.svg">
+<style>
+@font-face{font-family:'Ploni';src:url(fonts/ploni-light.otf) format('opentype');font-weight:300;font-display:swap}
+@font-face{font-family:'Ploni';src:url(fonts/ploni-regular.otf) format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Ploni';src:url(fonts/ploni-medium.otf) format('opentype');font-weight:500 700;font-display:swap}
+:root{--ink:#0c0b0e;--fg:#f1efe9;--dim:rgba(241,239,233,.66);--acc:#a77bff;--line:rgba(241,239,233,.14)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--fg);font-family:'Ploni',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(900px 520px at 85% -10%,rgba(167,123,255,.20),transparent 70%),var(--ink);min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;top:-60px;right:16px;background:var(--acc);color:#0c0b0e;padding:10px 16px;border-radius:999px;font-weight:500;z-index:9}
+.skip:focus{top:14px}
+header{display:flex;justify-content:space-between;align-items:center;padding:26px clamp(20px,6vw,88px);border-bottom:1px solid var(--line)}
+header img{height:30px;display:block}
+.back{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:15px;border:1px solid var(--line);padding:10px 18px;border-radius:999px;transition:.25s}
+.back:hover{border-color:var(--acc);background:rgba(167,123,255,.1)}
+main{max-width:820px;margin:0 auto;padding:clamp(48px,9vh,96px) clamp(20px,6vw,40px) 64px}
+.k{font-size:13px;letter-spacing:.08em;color:var(--acc);margin-bottom:14px}
+h1{font-size:clamp(40px,6vw,72px);font-weight:500;line-height:1;margin:0 0 18px;letter-spacing:-.01em}
+.sub{font-size:19px;font-weight:300;color:var(--dim);margin:0 0 44px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.doc{font-size:17px;font-weight:300;line-height:1.75;color:rgba(241,239,233,.86)}
+.doc h2{font-size:clamp(22px,2.6vw,28px);font-weight:500;color:var(--fg);margin:46px 0 12px;line-height:1.25}
+.doc p{margin:0 0 16px}
+.doc ul{margin:0 0 18px;padding:0 22px 0 0}
+.doc li{margin:0 0 8px}
+.doc li::marker{color:var(--acc)}
+.doc strong{font-weight:500;color:var(--fg)}
+.doc a{color:#c9adff;text-underline-offset:3px}
+.doc a:hover{color:var(--fg)}
+.doc p:last-child{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+footer{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;padding:26px clamp(20px,6vw,88px);border-top:1px solid var(--line);font-size:13px;color:#8d8798}
+footer nav{display:flex;gap:20px}
+footer a{text-decoration:none}footer a:hover{color:var(--fg)}
+footer a[aria-current]{color:var(--fg)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דלג לתוכן</a>
+<header><a href="./" aria-label="CorrectUI — חזרה לעמוד הבית"><img src="img/logo.svg" alt="CorrectUI"></a><a class="back" href="./">חזרה לאתר <span aria-hidden="true">←</span></a></header>
+<main id="main">
+<div class="k">CorrectUI</div>
+<h1>הצהרת נגישות</h1>
+<p class="sub">מחויבות לשירות שוויוני ונגיש לכלל הגולשים.</p>
+<div class="doc">
+<p>אתר CorrectUI (correctui.co.il) רואה חשיבות רבה במתן שירות שוויוני ונגיש לכלל הגולשים, ובכלל זה לאנשים עם מוגבלות. אנו פועלים כדי שהאתר יהיה נוח, פשוט ונגיש לשימוש, בהתאם לחוק שוויון זכויות לאנשים עם מוגבלות, התשנ&quot;ח-1998, ולתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע&quot;ג-2013.</p>
+<h2>רמת הנגישות באתר</h2>
+<p>האתר נבנה ומתוחזק בשאיפה לעמוד בדרישות התקן הישראלי ת&quot;י 5568, המבוסס על הנחיות הנגישות לתוכן באינטרנט WCAG 2.0 ברמה AA. ההתאמות נבדקו בדפדפנים הנפוצים (Chrome, Firefox, Safari, Edge) ובמכשירים ניידים.</p>
+<h2>התאמות הנגישות שבוצעו</h2>
+<ul>
+<li>מבנה עמודים עקבי וכותרות מסודרות לפי היררכיה.</li>
+<li>תמיכה בעברית ובכיווניות מימין לשמאל.</li>
+<li>אפשרות ניווט באמצעות המקלדת וקישור &quot;דלג לתוכן&quot;.</li>
+<li>טקסט חלופי לתמונות משמעותיות.</li>
+<li>ניגודיות צבעים מספקת בין טקסט לרקע.</li>
+<li>האתר רספונסיבי ומותאם לצפייה בגדלי מסך שונים.</li>
+<li>תמיכה בהגדלת טקסט באמצעות הדפדפן ללא פגיעה בתוכן.</li>
+</ul>
+<h2>חלקים שאינם נגישים במלואם</h2>
+<p>למרות מאמצינו, ייתכן שחלקים מסוימים באתר עדיין אינם נגישים באופן מלא, למשל תכנים חיצוניים, תמונות של פרויקטים, קבצים או רכיבים של צד שלישי. אנו ממשיכים לפעול לשיפור הנגישות באופן שוטף.</p>
+<h2>פנייה בנושא נגישות</h2>
+<p>אם נתקלתם בבעיית נגישות באתר, או שיש לכם הערה או בקשה בנושא, נשמח שתפנו אלינו ונטפל בפנייה בהקדם האפשרי. כדי שנוכל לטפל בפנייה בצורה הטובה ביותר, נבקש לציין את תיאור הבעיה, העמוד שבו נתקלתם בה, ואת סוג הדפדפן ותוכנת העזר שבהם השתמשתם (אם השתמשתם).</p>
+<p><strong>רכז הנגישות:</strong> רכז הנגישות של CorrectUI<br><strong>טלפון:</strong> <a href="tel:052-7306363">052-7306363</a><br><strong>וואטסאפ:</strong> <a target="_blank" rel="noopener" href="https://wa.me/972527306363">שליחת הודעה בוואטסאפ</a></p>
+<p>הצהרת הנגישות עודכנה לאחרונה בדצמבר 2026.</p>
+</div>
+</main>
+<footer><span dir="ltr">© CorrectUI 2026</span><nav aria-label="מסמכים משפטיים"><a href="privacy.html">מדיניות פרטיות</a><a href="accessibility.html" aria-current="page">הצהרת נגישות</a></nav></footer>
+</body>
+</html>
