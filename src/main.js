@@ -305,10 +305,22 @@ $('#cform').addEventListener('submit', async (e) => {
     'שם': name, 'טלפון': phone, 'אימייל': email || '-', 'על מה נדבר': types.join(', ') || '-', 'הודעה': f.msg.value.trim() || '-', botcheck: '' };
   if (email) data.replyto = email;
   const btn = f.querySelector('.sub'), lbl = btn.querySelector('.sl'); btn.disabled = true; lbl.textContent = 'שולח...';
+  const W3F_URL = 'https://api.web3forms.com/submit';
   try {
-    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+    // FormData keeps this a "simple" CORS request (no preflight)
+    const fd = new FormData(); Object.entries(data).forEach(([k, v]) => fd.append(k, v));
+    let r;
+    try { r = await fetch(W3F_URL, { method: 'POST', body: fd, headers: { Accept: 'application/json' } }); }
+    catch (netErr) {
+      // the browser blocked or lost the background request: fall back to a classic form post in a new tab
+      console.warn('form fetch failed, using classic post:', netErr && netErr.message);
+      const nf = document.createElement('form'); nf.method = 'POST'; nf.action = W3F_URL; nf.target = '_blank'; nf.style.display = 'none';
+      Object.entries(data).forEach(([k, v]) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; nf.appendChild(i); });
+      document.body.appendChild(nf); nf.submit(); nf.remove();
+      f.classList.add('sent'); $('#cok').hidden = false; f.reset(); return;
+    }
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.success) { const er = new Error(String(j.message || r.status)); er.srv = String(j.message || ''); throw er; }
+    if (!r.ok || !j.success) { const er = new Error(String(j.message || r.status)); er.srv = String(j.message || ('HTTP ' + r.status)); throw er; }
     f.classList.add('sent'); $('#cok').hidden = false; f.reset();
   } catch (x) {
     console.warn('form send failed:', x && x.message);
