@@ -305,18 +305,15 @@ function updCt(p) {
   ct.style.setProperty('--t', (1 - a).toFixed(3)); document.body.classList.toggle('inct', a > .3);
 }
 const W3F_KEY = 'c7138851-c16c-450c-a30a-16ee63c821d1'; // Web3Forms public access key (delivers to the site owner's inbox)
-$('#cform').consent.addEventListener('change', (e) => { if (e.target.checked) { e.target.closest('.cns').classList.remove('bad'); if (/מדיניות/.test($('#cferr').textContent)) $('#cferr').textContent = ''; } });
 $('#cform').addEventListener('submit', async (e) => {
   e.preventDefault(); const f = e.target, err = $('#cferr'); const name = f.name.value.trim(), phone = f.phone.value.trim(), email = f.email.value.trim();
   f.name.classList.toggle('bad', !name); const okPhone = phone.replace(/[^0-9]/g, '').length >= 9; f.phone.classList.toggle('bad', !okPhone);
   const okMail = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); f.email.classList.toggle('bad', !okMail);
   if (!name || !okPhone || !okMail) { err.textContent = !name ? 'נא למלא שם.' : !okPhone ? 'נא למלא מספר טלפון תקין.' : 'כתובת האימייל לא תקינה.'; (!name ? f.name : !okPhone ? f.phone : f.email).focus(); return; }
-  const okC = f.consent.checked; f.querySelector('.cns').classList.toggle('bad', !okC);
-  if (!okC) { err.textContent = 'נא לאשר את תנאי מדיניות הפרטיות כדי לשלוח.'; f.consent.focus(); return; }
   err.textContent = '';
   const types = [...f.querySelectorAll('input[name=t]:checked')].map((x) => x.value);
   const data = { access_key: W3F_KEY, subject: `פנייה חדשה מהאתר: ${name}`, from_name: 'CorrectUI — טופס האתר',
-    Name: name, Phone: phone, Email: email || '-', Topic: types.join(', ') || '-', Message: f.msg.value.trim() || '-', 'Marketing consent': 'Yes - approved marketing emails', botcheck: '' };
+    Name: name, Phone: phone, Email: email || '-', Topic: types.join(', ') || '-', Message: f.msg.value.trim() || '-', 'Marketing consent': f.consent.checked ? 'Yes - approved marketing emails' : 'No', botcheck: '' };
   if (email) data.replyto = email;
   const btn = f.querySelector('.sub'), lbl = btn.querySelector('.sl'); btn.disabled = true; lbl.textContent = 'שולח...';
   const W3F_URL = 'https://api.web3forms.com/submit';
