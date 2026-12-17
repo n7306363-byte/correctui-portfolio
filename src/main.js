@@ -302,7 +302,7 @@ $('#cform').addEventListener('submit', async (e) => {
   err.textContent = '';
   const types = [...f.querySelectorAll('input[name=t]:checked')].map((x) => x.value);
   const data = { access_key: W3F_KEY, subject: `פנייה חדשה מהאתר: ${name}`, from_name: 'CorrectUI — טופס האתר',
-    Name: name, Phone: phone, Email: email || '-', Topic: types.join(', ') || '-', Message: f.msg.value.trim() || '-', botcheck: '' };
+    Name: name, Phone: phone, Email: email || '-', Topic: types.join(', ') || '-', Message: f.msg.value.trim() || '-', 'Marketing consent': f.consent && f.consent.checked ? 'Yes - approved marketing emails' : 'No', botcheck: '' };
   if (email) data.replyto = email;
   const btn = f.querySelector('.sub'), lbl = btn.querySelector('.sl'); btn.disabled = true; lbl.textContent = 'שולח...';
   const W3F_URL = 'https://api.web3forms.com/submit';
