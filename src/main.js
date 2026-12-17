@@ -253,11 +253,19 @@ P.forEach((p, i) => { const b = document.createElement('button'); b.type = 'butt
 const openList = () => { $('#list').classList.add('on'); $('#lx').focus(); }; const closeList = () => { $('#list').classList.remove('on'); };
 $('#openlist').addEventListener('click', openList); $('#lx').addEventListener('click', closeList);
 let lastFocus = null;
+let casePan = 0;
 function openCase(i) {
-  const p = P[i]; lastFocus = document.activeElement; const im = $('#ci'); im.src = p.img; im.alt = p.name;
-  $('#ck').textContent = `${String(i + 1).padStart(2, '0')} / ${P.length} · ${p.type}`; $('#ct').textContent = p.name; $('#cp').textContent = p.text;
-  $('#cd').innerHTML = `<dt>לקוח</dt><dd>${p.client}</dd><dt>תהליך</dt><dd>${p.role}</dd><dt>תקופה</dt><dd>${p.when}</dd>`;
-  $('#cu').href = p.url; $('#case').classList.add('on'); $('#cx').focus();
+  const p = P[i]; lastFocus = document.activeElement; const im = $('#ci'); im.src = `img/full/${p.id}.webp`; im.alt = `צילום מסך של ${p.name}`;
+  $('#cname').textContent = p.name; $('#cp').textContent = p.text;
+  $('#cd').innerHTML = `<span><b>תהליך:</b> ${p.role}</span><span><b>זמן עבודה:</b> ${p.when.replace(/\s*[–-]\s*/g, ' - ')}</span>`;
+  $('#cu').href = p.url; const c = $('#case'); c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); c.scrollTop = 0; $('#cx').focus();
+  const fig = $('#cfig'); fig.scrollTop = 0; cancelAnimationFrame(casePan);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let stop = false, t0 = 0, y = 0; const halt = () => { stop = true; };
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((ev) => fig.addEventListener(ev, halt, { once: true, passive: true }));
+  const step = (t) => { if (stop || !c.classList.contains('on')) return; if (!t0) t0 = t; const dt = t - t0; t0 = t;
+    if (!fig.matches(':hover') || matchMedia('(hover: none)').matches) { y += dt * 0.045; fig.scrollTop = y; if (y >= fig.scrollHeight - fig.clientHeight) return; } casePan = requestAnimationFrame(step); };
+  setTimeout(() => { if (!stop) casePan = requestAnimationFrame(step); }, 1400);
 }
 const closeCase = () => { $('#case').classList.remove('on'); if (lastFocus) lastFocus.focus(); };
 $('#cx').addEventListener('click', closeCase);
