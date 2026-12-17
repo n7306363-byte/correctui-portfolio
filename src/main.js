@@ -293,7 +293,7 @@ function updCt(p) {
   ct.style.opacity = a; ct.style.visibility = a > .01 ? 'visible' : 'hidden'; ct.style.pointerEvents = a > .6 ? 'auto' : 'none';
   ct.style.setProperty('--t', (1 - a).toFixed(3)); document.body.classList.toggle('inct', a > .3);
 }
-const MAIL_TO = 'n7306363@gmail.com';
+const W3F_KEY = 'c7138851-c16c-450c-a30a-16ee63c821d1'; // Web3Forms public access key (delivers to the site owner's inbox)
 $('#cform').addEventListener('submit', async (e) => {
   e.preventDefault(); const f = e.target, err = $('#cferr'); const name = f.name.value.trim(), phone = f.phone.value.trim(), email = f.email.value.trim();
   f.name.classList.toggle('bad', !name); const okPhone = phone.replace(/[^0-9]/g, '').length >= 9; f.phone.classList.toggle('bad', !okPhone);
@@ -301,18 +301,19 @@ $('#cform').addEventListener('submit', async (e) => {
   if (!name || !okPhone || !okMail) { err.textContent = !name ? 'נא למלא שם.' : !okPhone ? 'נא למלא מספר טלפון תקין.' : 'כתובת האימייל לא תקינה.'; (!name ? f.name : !okPhone ? f.phone : f.email).focus(); return; }
   err.textContent = '';
   const types = [...f.querySelectorAll('input[name=t]:checked')].map((x) => x.value);
-  const data = { 'שם': name, 'טלפון': phone, 'אימייל': email || '-', 'על מה נדבר': types.join(', ') || '-', 'הודעה': f.msg.value.trim() || '-',
-    _subject: `פנייה חדשה מהאתר: ${name}`, _template: 'table', _captcha: 'false' };
-  if (email) data._replyto = email;
+  const data = { access_key: W3F_KEY, subject: `פנייה חדשה מהאתר: ${name}`, from_name: 'CorrectUI — טופס האתר',
+    'שם': name, 'טלפון': phone, 'אימייל': email || '-', 'על מה נדבר': types.join(', ') || '-', 'הודעה': f.msg.value.trim() || '-', botcheck: '' };
+  if (email) data.replyto = email;
   const btn = f.querySelector('.sub'), lbl = btn.querySelector('.sl'); btn.disabled = true; lbl.textContent = 'שולח...';
   try {
-    const r = await fetch('https://formsubmit.co/ajax/' + MAIL_TO, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok || j.success === false || j.success === 'false') throw new Error(j.message || r.status);
+    if (!r.ok || !j.success) { const er = new Error(String(j.message || r.status)); er.srv = String(j.message || ''); throw er; }
     f.classList.add('sent'); $('#cok').hidden = false; f.reset();
   } catch (x) {
-    const body = Object.entries(data).filter(([k]) => !k.startsWith('_')).map(([k, v]) => `${k}: ${v}`).join('\n');
-    err.innerHTML = 'השליחה לא הצליחה. אפשר <a href="mailto:' + MAIL_TO + '?subject=' + encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body) + '">לשלוח במייל</a> או בוואטסאפ.';
+    console.warn('form send failed:', x && x.message);
+    const lines = ['היי ניר, הגעתי מהאתר של CorrectUI.', `שם: ${name}`, `טלפון: ${phone}`]; if (email) lines.push(`אימייל: ${email}`); if (types.length) lines.push(`על מה נדבר: ${types.join(', ')}`); if (f.msg.value.trim()) lines.push('', f.msg.value.trim());
+    err.innerHTML = (x && x.srv ? 'השירות החזיר: ' + x.srv.replace(/[<>&"]/g, '') + '. ' : '') + 'השליחה לא הצליחה. אפשר <a href="https://wa.me/972527306363?text=' + encodeURIComponent(lines.join('\n')) + '" target="_blank" rel="noopener">לשלוח את הפרטים בוואטסאפ</a>.';
   } finally { btn.disabled = false; lbl.textContent = 'שליחה'; }
 });
 $('#cagain').addEventListener('click', () => { const f = $('#cform'); f.classList.remove('sent'); $('#cok').hidden = true; });
