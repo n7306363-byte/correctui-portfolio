@@ -295,47 +295,36 @@ function updSv(p) {
   
   svDots.forEach((d, i) => d.classList.toggle('on', i === Math.round(f)));
 }
-/* ---------- works: floating device cards orbiting a glass panel ---------- */
-const wk = $('#wk'), wcards = $('#wcards'); const wC = []; const WN = P.length;
-$('#wtot').textContent = String(WN).padStart(2, '0');
+/* ---------- works: floating device-card collage ---------- */
+const wk = $('#wk'), wtrk = $('#wtrk'), wcol = $('#wcol'); const wC = []; const WN = P.length;
+// desktop collage slots: [left vw (center), top vh, width vw, rotZ deg, depth]
+const WL_D = [[30, 14, 31, 9, 1.15], [68, 18, 29, -6, .9], [22, 66, 25, -8, .85], [52, 74, 26, 2, 1.2], [81, 63, 24, 8, .95], [31, 120, 30, -6, 1.05], [70, 116, 28, 9, .85], [25, 170, 27, 7, .95], [65, 172, 31, -5, 1.15]];
+const wLayout = () => {
+  const mob = innerWidth <= 820;
+  P.forEach((p, i) => { const L = mob ? [i % 2 ? 56 : 44, 6 + i * 42, 82, i % 2 ? -5 : 5, i % 2 ? .97 : 1.03] : WL_D[i % WL_D.length]; const w = wC[i];
+    w.L = L; w.c.style.left = `calc(${L[0]}vw - ${L[2] / 2}vw)`; w.c.style.top = L[1] + 'vh'; w.c.style.width = L[2] + 'vw'; w.tl.style.rotate = L[3] + 'deg'; });
+  const last = mob ? 6 + (WN - 1) * 42 + 46 : 172 + 52; wcol.style.height = last + 'vh';
+  wC.forEach((w) => { const sh = w.scr.clientHeight; w.scr.style.setProperty('--sh', sh + 'px'); const ih = w.img.naturalHeight ? w.scr.clientWidth * w.img.naturalHeight / w.img.naturalWidth : sh * 3; w.scr.style.setProperty('--sd', Math.max(2.5, Math.min(9, (ih - sh) / 260)).toFixed(1) + 's'); });
+};
 P.forEach((p, i) => {
   const c = document.createElement('div'); c.className = 'wc';
-  c.innerHTML = `<div class="wfl" style="--fd:${(3.4 + (i % 4) * .55).toFixed(2)}s;--fr:${i % 2 ? 1.2 : -1.2}deg;animation-delay:-${(i * .7).toFixed(1)}s"><button class="dev" type="button" aria-label="פרטים על הפרויקט ${p.name}"><span class="scr"><img src="img/full/${p.id}.webp" alt="" loading="lazy" decoding="async"></span></button></div>`;
-  c.addEventListener('click', () => openCase(i)); wcards.appendChild(c); wC.push({ c, scr: c.querySelector('.scr') });
-  const d = document.createElement('i'); $('#wdots').appendChild(d);
+  c.innerHTML = `<div class="wmv"><div class="wtl"><div class="wfl" style="--fd:${(3.4 + (i % 4) * .55).toFixed(2)}s;--fr:${i % 2 ? 1.1 : -1.1}deg;animation-delay:-${(i * .7).toFixed(1)}s"><button class="dev" type="button" aria-label="${p.name}: לפתיחת סיפור הפרויקט"><span class="scr"><img src="img/full/${p.id}.webp" alt="" loading="lazy" decoding="async"></span></button><div class="wcap"><b>${p.name}</b><span>${p.type}</span></div></div></div></div>`;
+  c.querySelector('.dev').addEventListener('click', () => openCase(i)); wcol.appendChild(c);
+  const w = { c, mv: c.querySelector('.wmv'), tl: c.querySelector('.wtl'), scr: c.querySelector('.scr'), img: c.querySelector('img') }; w.img.addEventListener('load', () => wLayout()); wC.push(w);
 });
-const wDots = [...$('#wdots').children];
-// path keyframes: u = k - f.  [u, x(vw), y(vh), scale, rotZ, rotY, opacity, depth]
-const WPATH_D = [[-2, 76, 126, .62, 10, -14, 0, .6], [-1, 85, 77, .74, 9, -16, 1, .85], [0, 79, 30, 1, -5, -14, 1, 1.35], [1, 20, 27, .8, 7, 16, 1, 1], [2, 15, 77, .74, -8, 14, 1, .8], [3, -14, 96, .6, -12, 10, 0, .6]];
-const WPATH_M = [[-2, 170, 30, .62, 8, -14, 0, .6], [-1, 132, 30, .7, 6, -12, .85, .8], [0, 50, 30, 1, -3, 0, 1, 1.2], [1, -32, 30, .7, -6, 12, .85, .8], [2, -70, 30, .62, -8, 14, 0, .6]];
-const lerp = (a, b, t) => a + (b - a) * t;
-function wAt(path, u) {
-  if (u <= path[0][0]) return path[0]; if (u >= path[path.length - 1][0]) return path[path.length - 1];
-  for (let i = 0; i < path.length - 1; i++) { const A = path[i], B = path[i + 1]; if (u <= B[0]) { let t = (u - A[0]) / (B[0] - A[0]); t = t * t * (3 - 2 * t); return A.map((v, k) => lerp(v, B[k], t)); } }
-}
-let wAct = -1;
-function wSet(i) {
-  if (i === wAct) return; const first = wAct < 0; wAct = i; const p = P[i], pc = $('#wpc');
-  const fill = () => { $('#wnum').textContent = String(i + 1).padStart(2, '0'); $('#wtype').textContent = p.type; $('#wname').textContent = p.name;
-    $('#wmeta').innerHTML = `<b>${p.role}</b> · ${p.when}${p.res ? ` · <b>${p.res}</b>` : ''}`; $('#wdesc').textContent = p.text; pc.classList.remove('out'); };
-  wDots.forEach((d, k) => d.classList.toggle('on', k === i)); wC.forEach((w, k) => w.c.classList.toggle('act', k === i));
-  if (first) fill(); else { pc.classList.add('out'); clearTimeout(wSet.t); wSet.t = setTimeout(fill, 260); }
-}
-$('#wopen').addEventListener('click', () => openCase(Math.max(0, wAct))); $('#wall').addEventListener('click', () => openList());
-const wkMeasure = () => wC.forEach((w) => w.scr.style.setProperty('--sh', w.scr.clientHeight + 'px')); addEventListener('resize', wkMeasure); setTimeout(wkMeasure, 400);
+wLayout(); addEventListener('resize', wLayout);
 function updWk(p, smx, smy) {
   const a = smo(.035, .06, p) * (1 - smo(.485, .515, p));
   document.body.classList.toggle('inwk', a > .02); wk.style.opacity = a; wk.style.visibility = a > .01 ? 'visible' : 'hidden'; wk.style.pointerEvents = a > .6 ? 'auto' : 'none';
   if (a <= .01) return;
-  const t = Math.min(1, Math.max(0, (p - .065) / (.47 - .065))), fr = t * (WN - 1), fn = Math.min(WN - 2, Math.floor(fr)), f = fn + smo(.2, .8, fr - fn);
-  wSet(Math.min(WN - 1, Math.max(0, Math.round(f))));
-  const mob = innerWidth <= 980, path = mob ? WPATH_M : WPATH_D, vw = innerWidth / 100, vh = innerHeight / 100;
-  wC.forEach((w, k) => {
-    let u = k - f; u = ((u % WN) + WN) % WN; if (u > WN / 2) u -= WN; const s = wAt(path, u); const op = s[6];
-    if (op <= .01) { w.c.style.visibility = 'hidden'; return; } w.c.style.visibility = 'visible';
-    const cw = w.c.offsetWidth, ch = cw * .66; const x = s[1] * vw - cw / 2 + smx * 22 * s[7], y = s[2] * vh - ch / 2 - smy * 16 * s[7];
-    w.c.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(1400px) rotateY(${s[5].toFixed(2)}deg) rotateZ(${s[4].toFixed(2)}deg) scale(${s[3].toFixed(3)})`;
-    w.c.style.opacity = op.toFixed(3); w.c.style.zIndex = Math.round(s[3] * 100) + (mob ? 3 : 0); w.c.style.filter = s[3] < .8 ? `brightness(${(.55 + s[3] * .5).toFixed(2)})` : '';
+  const vh = innerHeight, t = Math.min(1, Math.max(0, (p - .06) / (.47 - .06)));
+  const y = t * Math.max(0, wtrk.scrollHeight - vh); wtrk.style.transform = `translate3d(0,${(-y).toFixed(1)}px,0)`;
+  const mob = innerWidth <= 820, base = wcol.offsetTop;
+  wC.forEach((w) => {
+    const top = base + w.c.offsetTop - y, cy = top + w.c.offsetHeight / 2; if (cy < -vh || cy > vh * 2) return;
+    const d = Math.max(-1.3, Math.min(1.3, (cy - vh / 2) / vh)), D = w.L[4], k = mob ? .5 : 1;
+    const ty = d * vh * (D - 1) * -.9 - smy * 14 * D, tx = smx * 22 * D;
+    w.mv.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) perspective(1400px) rotateX(${(d * 14 * k).toFixed(2)}deg) rotateY(${(-d * 6 * k * (w.L[3] > 0 ? 1 : -1)).toFixed(2)}deg)`;
   });
 }
 const ct = $('#ct');
