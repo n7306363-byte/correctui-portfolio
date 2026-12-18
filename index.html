@@ -373,11 +373,6 @@ body.insv #links{opacity:0;pointer-events:none}
 #wk{position:fixed;inset:0;z-index:6;opacity:0;visibility:hidden;pointer-events:none;overflow:hidden;background:radial-gradient(110% 80% at 50% 50%,rgba(5,4,6,.35),rgba(5,4,6,.78))}
 #wk .wglow{position:absolute;inset:-20%;background:radial-gradient(38% 32% at 30% 40%,rgba(124,77,255,.14),transparent 70%),radial-gradient(34% 30% at 72% 68%,rgba(195,92,255,.09),transparent 70%);pointer-events:none}
 #wk .wtrk{position:absolute;top:0;right:0;left:0;will-change:transform}
-#wk .wh{height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,8vw,140px);text-align:right}
-#wk .wk{font-size:13px;letter-spacing:.08em;color:var(--acc);margin-bottom:18px}#wk .wk em{font-style:normal;color:var(--dim)}
-#wk h2{margin:0;font-size:clamp(48px,7.4vw,124px);font-weight:300;line-height:.98;letter-spacing:-.025em}
-#wk h2 span{background:linear-gradient(90deg,#b794ff,#e08bff);-webkit-background-clip:text;background-clip:text;color:transparent}
-#wk .wh p{max-width:480px;margin:28px 0 0;font-size:18px;font-weight:300;line-height:1.6;color:var(--dim)}
 #wk .wcol{position:relative}
 #wk .wc{position:absolute;will-change:transform}
 #wk .wmv{will-change:transform}
@@ -397,7 +392,7 @@ body.insv #links{opacity:0;pointer-events:none}
 body.inwk #chap,body.inwk #pc,body.inwk #scrollhint,body.inwk #links{opacity:0!important;pointer-events:none}
 .c[data-c="1"]{display:none!important}
 @media (hover:none){#wk .wcap{opacity:1;transform:none;position:static;margin-top:14px;padding-right:6px}}
-@media (max-width:820px){#wk .wcap{opacity:1;transform:none;position:static;margin-top:14px;padding-right:6px}#wk .wh{padding:0 24px}#wk .wh p{font-size:16px}#wk .dev{padding:7px;border-radius:22px}#wk .scr{border-radius:15px}}
+@media (max-width:820px){#wk .wcap{opacity:1;transform:none;position:static;margin-top:8px;padding-right:4px;gap:6px}#wk .wcap b{font-size:14px}#wk .wcap span{font-size:11px}#wk .dev{padding:5px;border-radius:16px}#wk .scr{border-radius:11px}}
 @media (prefers-reduced-motion:reduce){#wk .wfl{animation:none}}
 </style>
 </head>
@@ -421,7 +416,7 @@ body.inwk #chap,body.inwk #pc,body.inwk #scrollhint,body.inwk #links{opacity:0!i
   <a class="pill solid" href="tel:0527306363">דברו איתי</a>
 </div>
 <div id="scrollhint"><span>גללו</span><i></i></div>
-<section id="wk" aria-label="עבודות נבחרות"><div class="wglow" aria-hidden="true"></div><div class="wtrk" id="wtrk"><header class="wh"><div class="wk">01 <em>/ העבודות</em></div><h2>9 פרויקטים.<br><span>בואו להיכנס.</span></h2><p>אתרים, מערכות וחנויות שאפיינתי ועיצבתי. העבירו את העכבר על פרויקט כדי לגלול בו, ולחצו כדי לקרוא את הסיפור המלא.</p></header><div class="wcol" id="wcol"></div></div></section>
+<section id="wk" aria-label="עבודות נבחרות"><div class="wglow" aria-hidden="true"></div><div class="wtrk" id="wtrk"><div class="wcol" id="wcol"></div></div></section>
 <section id="sv" aria-label="שלבי העבודה"><div class="sh"><h2>מה אני עושה.<span class="it">Think. Design. Code.</span></h2></div><div class="vp"><div class="tr" id="tr"><article class="sc"><div class="scl"><div class="num">01</div><div class="lb">להבין</div><h3>איפיון</h3><div class="it2">Research &amp; flows</div><p>חווית משתמש מתייחסת לחוויה הכוללת שיש לאדם בזמן אינטראקציה עם מוצר, מערכת או שירות, כגון אתר אינטרנט, אפליקציה או מוצר פיזי. היא מקיפה את הרגשות, העמדות, התפיסות וההתנהגויות של המשתמש לפני, במהלך ואחרי השימוש במוצר או בשירות.</p><div class="meta"><span>מה כלול</span><b>מחקר ואפיון · מסעות משתמש · wireframes</b></div><div class="btns"><button class="bt" type="button" data-go="4">+ רוצים את זה? <i></i>↗</button><button class="bt w" type="button" data-go="1">ראו עבודות <i></i>↗</button></div></div><div class="scr" aria-hidden="true"><div class="stg"><div class="gw back" style="left:312px;top:98px;width:622px;height:497px"></div><div class="gw" style="left:251px;top:138px;width:656px;height:456px;"></div><i class="d" style="left:285px;top:170px"></i><i class="d" style="left:311px;top:170px"></i><i class="d" style="left:337px;top:170px"></i><i class="url" style="left:385px;top:160px;width:328.0px"><b></b></i><i class="hl" style="left:251px;top:218px;width:656px"></i>
 <svg class="crv" style="left:300px;top:290px" width="560" height="250" viewBox="0 0 560 250"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#9d7bff"/><stop offset="1" stop-color="#d66bff"/></linearGradient></defs><path class="ln" d="M20 190 C110 190 130 70 250 70 S400 200 540 80" fill="none" stroke="url(#g1)" stroke-width="7" stroke-linecap="round" pathLength="1"/><circle class="nd n1" cx="20" cy="190" r="13" fill="#9d7bff"/><circle class="nd n2" cx="250" cy="70" r="13" fill="#b46bff"/><circle class="nd n3" cx="540" cy="80" r="13" fill="#d66bff"/></svg>
 <i class="bb" style="left:330px;top:520px;width:90px"></i><i class="bb" style="left:470px;top:520px;width:110px"></i><i class="bb" style="left:640px;top:520px;width:150px"></i>

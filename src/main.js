@@ -297,13 +297,17 @@ function updSv(p) {
 }
 /* ---------- works: floating device-card collage ---------- */
 const wk = $('#wk'), wtrk = $('#wtrk'), wcol = $('#wcol'); const wC = []; const WN = P.length;
-// desktop collage slots: [left vw (center), top vh, width vw, rotZ deg, depth]
-const WL_D = [[30, 14, 31, 9, 1.15], [68, 18, 29, -6, .9], [22, 66, 25, -8, .85], [52, 74, 26, 2, 1.2], [81, 63, 24, 8, .95], [31, 120, 30, -6, 1.05], [70, 116, 28, 9, .85], [25, 170, 27, 7, .95], [65, 172, 31, -5, 1.15]];
+// two scenes that swap on scroll: first 4 projects, then the other 5. slot: [center x vw, top vh, width vw, rotZ deg, depth]
+const WG = P.map((_, i) => (i < 4 ? 0 : 1)), WK = P.map((_, i) => (i < 4 ? i : i - 4));
+const WL_D = [[28, 13, 30, 8, 1.1], [70, 17, 28, -6, .9], [25, 57, 26, -7, .92], [66, 58, 30, 4, 1.12],
+  [25, 15, 26, 7, 1.05], [68, 16, 27, -6, .9], [17, 57, 23, -8, .9], [49, 61, 25, 3, 1.15], [82, 56, 23, 8, .95]];
+const WL_M = [[29, 12, 50, 6, 1.05], [71, 30, 50, -5, .95], [29, 50, 50, -6, .95], [71, 68, 50, 5, 1.05],
+  [28, 10, 46, 6, 1.05], [72, 26, 46, -5, .95], [28, 42, 46, -6, .95], [72, 58, 46, 5, 1.05], [36, 74, 46, -4, 1]];
 const wLayout = () => {
   const mob = innerWidth <= 820;
-  P.forEach((p, i) => { const L = mob ? [i % 2 ? 56 : 44, 6 + i * 42, 82, i % 2 ? -5 : 5, i % 2 ? .97 : 1.03] : WL_D[i % WL_D.length]; const w = wC[i];
-    w.L = L; w.c.style.left = `calc(${L[0]}vw - ${L[2] / 2}vw)`; w.c.style.top = L[1] + 'vh'; w.c.style.width = L[2] + 'vw'; w.tl.style.rotate = L[3] + 'deg'; });
-  const last = mob ? 6 + (WN - 1) * 42 + 46 : 172 + 52; wcol.style.height = last + 'vh';
+  P.forEach((p, i) => { const L = (mob ? WL_M : WL_D)[i]; const w = wC[i]; w.L = L; const W = mob ? `${L[2]}vw` : `min(${L[2]}vw, ${(L[2] * 1.5).toFixed(1)}vh)`;
+    w.c.style.width = W; w.c.style.left = `calc(${L[0]}vw - ${W} / 2)`; w.c.style.top = L[1] + 'vh'; w.tl.style.rotate = L[3] + 'deg'; });
+  wcol.style.height = '100vh';
   wC.forEach((w) => { const sh = w.scr.clientHeight; w.scr.style.setProperty('--sh', sh + 'px'); const ih = w.img.naturalHeight ? w.scr.clientWidth * w.img.naturalHeight / w.img.naturalWidth : sh * 3; w.scr.style.setProperty('--sd', Math.max(2.5, Math.min(9, (ih - sh) / 260)).toFixed(1) + 's'); });
 };
 P.forEach((p, i) => {
@@ -317,14 +321,19 @@ function updWk(p, smx, smy) {
   const a = smo(.035, .06, p) * (1 - smo(.485, .515, p));
   document.body.classList.toggle('inwk', a > .02); wk.style.opacity = a; wk.style.visibility = a > .01 ? 'visible' : 'hidden'; wk.style.pointerEvents = a > .6 ? 'auto' : 'none';
   if (a <= .01) return;
-  const vh = innerHeight, t = Math.min(1, Math.max(0, (p - .06) / (.47 - .06)));
-  const y = t * Math.max(0, wtrk.scrollHeight - vh); wtrk.style.transform = `translate3d(0,${(-y).toFixed(1)}px,0)`;
-  const mob = innerWidth <= 820, base = wcol.offsetTop;
-  wC.forEach((w) => {
-    const top = base + w.c.offsetTop - y, cy = top + w.c.offsetHeight / 2; if (cy < -vh || cy > vh * 2) return;
-    const d = Math.max(-1.3, Math.min(1.3, (cy - vh / 2) / vh)), D = w.L[4], k = mob ? .5 : 1;
-    const ty = d * vh * (D - 1) * -.9 - smy * 14 * D, tx = smx * 22 * D;
-    w.mv.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) perspective(1400px) rotateX(${(d * 14 * k).toFixed(2)}deg) rotateY(${(-d * 6 * k * (w.L[3] > 0 ? 1 : -1)).toFixed(2)}deg)`;
+  const vh = innerHeight, t = Math.min(1, Math.max(0, (p - .06) / (.47 - .06))), mob = innerWidth <= 820;
+  wtrk.style.transform = 'none';
+  wC.forEach((w, i) => {
+    const g = WG[i], k = WK[i], D = w.L[4];
+    // scene A floats up and away, scene B rises in from below, card by card
+    const s = g === 0 ? smo(.36 + k * .03, .52 + k * .03, t) : 1 - smo(.46 + k * .03, .62 + k * .03, t);
+    const o = 1 - s, dir = g === 0 ? -1 : 1;
+    const drift = -(t - .5) * vh * .1 * D * (mob ? .5 : 1);
+    const ty = dir * s * vh * .75 * D + drift - smy * 14 * D, tx = smx * 22 * D;
+    const rx = dir * s * -22, sc = 1 - s * .12;
+    w.c.style.opacity = o.toFixed(3); w.c.style.visibility = o > .02 ? 'visible' : 'hidden'; w.c.style.pointerEvents = o > .7 ? '' : 'none';
+    if (o <= .02) return;
+    w.mv.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) perspective(1400px) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
   });
 }
 const ct = $('#ct');
