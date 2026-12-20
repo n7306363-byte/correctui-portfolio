@@ -295,45 +295,48 @@ function updSv(p) {
   
   svDots.forEach((d, i) => d.classList.toggle('on', i === Math.round(f)));
 }
-/* ---------- works: floating device-card collage ---------- */
-const wk = $('#wk'), wtrk = $('#wtrk'), wcol = $('#wcol'); const wC = []; const WN = P.length;
-// two scenes that swap on scroll: first 4 projects, then the other 5. slot: [center x vw, top vh, width vw, rotZ deg, depth]
-const WG = P.map((_, i) => (i < 4 ? 0 : 1)), WK = P.map((_, i) => (i < 4 ? i : i - 4));
-const WL_D = [[28, 13, 30, 8, 1.1], [70, 17, 28, -6, .9], [25, 57, 26, -7, .92], [66, 58, 30, 4, 1.12],
-  [25, 15, 26, 7, 1.05], [68, 16, 27, -6, .9], [17, 57, 23, -8, .9], [49, 61, 25, 3, 1.15], [82, 56, 23, 8, .95]];
-const WL_M = [[29, 12, 50, 6, 1.05], [71, 30, 50, -5, .95], [29, 50, 50, -6, .95], [71, 68, 50, 5, 1.05],
-  [28, 10, 46, 6, 1.05], [72, 26, 46, -5, .95], [28, 42, 46, -6, .95], [72, 58, 46, 5, 1.05], [36, 74, 46, -4, 1]];
+/* ---------- works: index list + conveyor ---------- */
+const wk = $('#wk'), wstage = $('#wstage'), wlist = $('#wlist'), wcnt = $('#wcnt'); const wC = []; const WN = P.length;
+const W0 = .06, W1 = .47, wP = (i) => W0 + (i / (WN - 1)) * (W1 - W0);
+const pad2 = (n) => String(n).padStart(2, '0');
+// offset keyframes: d = card index - current. [d, dx vw, dy vh, scale, opacity]
+const KF_D = [[-2, 4, -95, .5, 0], [-1, 3, -56, .62, .22], [0, 0, 0, 1, 1], [1, -29.5, 38, .34, 1], [2, -52, 75, .28, 0]];
+const KF_M = [[-2, 0, -90, .6, 0], [-1, 0, -52, .7, .2], [0, 0, 0, 1, 1], [1, -22, 40, .44, 1], [2, -40, 78, .36, 0]];
+const kfAt = (K, d) => { if (d <= K[0][0]) return K[0].slice(1); for (let j = 1; j < K.length; j++) if (d <= K[j][0]) { const A = K[j - 1], B = K[j], u = (d - A[0]) / (B[0] - A[0]); return A.slice(1).map((v, k) => v + (B[k + 1] - v) * u); } return K[K.length - 1].slice(1); };
 const wLayout = () => {
   const mob = innerWidth <= 820;
-  P.forEach((p, i) => { const L = (mob ? WL_M : WL_D)[i]; const w = wC[i]; w.L = L; const W = mob ? `${L[2]}vw` : `min(${L[2]}vw, ${(L[2] * 1.5).toFixed(1)}vh)`;
-    w.c.style.width = W; w.c.style.left = `calc(${L[0]}vw - ${W} / 2)`; w.c.style.top = L[1] + 'vh'; w.tl.style.rotate = L[3] + 'deg'; });
-  wcol.style.height = '100vh';
+  wstage.style.setProperty('--mw', mob ? '88vw' : 'min(51vw, 92vh)');
+  wstage.style.setProperty('--cx', mob ? '50vw' : '41vw'); wstage.style.setProperty('--cy', mob ? '40vh' : '45vh');
   wC.forEach((w) => { const sh = w.scr.clientHeight; w.scr.style.setProperty('--sh', sh + 'px'); const ih = w.img.naturalHeight ? w.scr.clientWidth * w.img.naturalHeight / w.img.naturalWidth : sh * 3; w.scr.style.setProperty('--sd', Math.max(2.5, Math.min(9, (ih - sh) / 260)).toFixed(1) + 's'); });
 };
 P.forEach((p, i) => {
   const c = document.createElement('div'); c.className = 'wc';
-  c.innerHTML = `<div class="wmv"><div class="wtl"><div class="wfl" style="--fd:${(3.4 + (i % 4) * .55).toFixed(2)}s;--fr:${i % 2 ? 1.1 : -1.1}deg;animation-delay:-${(i * .7).toFixed(1)}s"><button class="dev" type="button" aria-label="${p.name}: לפתיחת סיפור הפרויקט"><span class="scr"><img src="img/full/${p.id}.webp" alt="" loading="lazy" decoding="async"></span></button><div class="wcap"><b>${p.name}</b><span>${p.type}</span></div></div></div></div>`;
-  c.querySelector('.dev').addEventListener('click', () => openCase(i)); wcol.appendChild(c);
-  const w = { c, mv: c.querySelector('.wmv'), tl: c.querySelector('.wtl'), scr: c.querySelector('.scr'), img: c.querySelector('img') }; w.img.addEventListener('load', () => wLayout()); wC.push(w);
+  c.innerHTML = `<button class="dev" type="button" aria-label="${p.name}: לפתיחת סיפור הפרויקט"><span class="scr"><img src="img/full/${p.id}.webp" alt="" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async"></span></button><div class="wcap"><b>${p.name}</b><span>${p.type}</span></div>`;
+  const w = { c, scr: c.querySelector('.scr'), img: c.querySelector('img'), d: 9 };
+  c.querySelector('.dev').addEventListener('click', () => { if (Math.abs(w.d) < .35) openCase(i); else goTo(wP(i)); });
+  w.img.addEventListener('load', () => wLayout()); wstage.appendChild(c); wC.push(w);
+  const li = document.createElement('li'); li.innerHTML = `<button type="button"><i>${pad2(i + 1)}</i><span>${p.name}</span></button>`;
+  const lb = li.firstChild; lb.addEventListener('click', () => goTo(wP(i))); w.lb = lb; wlist.appendChild(li);
 });
 wLayout(); addEventListener('resize', wLayout);
+let wOn = -1;
 function updWk(p, smx, smy) {
   const a = smo(.035, .06, p) * (1 - smo(.485, .515, p));
   document.body.classList.toggle('inwk', a > .02); wk.style.opacity = a; wk.style.visibility = a > .01 ? 'visible' : 'hidden'; wk.style.pointerEvents = a > .6 ? 'auto' : 'none';
   if (a <= .01) return;
-  const vh = innerHeight, t = Math.min(1, Math.max(0, (p - .06) / (.47 - .06))), mob = innerWidth <= 820;
-  wtrk.style.transform = 'none';
+  const mob = innerWidth <= 820, K = mob ? KF_M : KF_D;
+  const raw = Math.min(1, Math.max(0, (p - W0) / (W1 - W0))) * (WN - 1), base = Math.floor(raw), fr = raw - base;
+  const f = Math.min(WN - 1, base + smo(.22, .78, fr)), on = Math.round(f);
+  if (on !== wOn) { wOn = on; wC.forEach((w, i) => w.lb.classList.toggle('on', i === on)); wcnt.innerHTML = `<b>${pad2(on + 1)}</b> / ${pad2(WN)}`; }
   wC.forEach((w, i) => {
-    const g = WG[i], k = WK[i], D = w.L[4];
-    // scene A floats up and away, scene B rises in from below, card by card
-    const s = g === 0 ? smo(.36 + k * .03, .52 + k * .03, t) : 1 - smo(.46 + k * .03, .62 + k * .03, t);
-    const o = 1 - s, dir = g === 0 ? -1 : 1;
-    const drift = -(t - .5) * vh * .1 * D * (mob ? .5 : 1);
-    const ty = dir * s * vh * .75 * D + drift - smy * 14 * D, tx = smx * 22 * D;
-    const rx = dir * s * -22, sc = 1 - s * .12;
-    w.c.style.opacity = o.toFixed(3); w.c.style.visibility = o > .02 ? 'visible' : 'hidden'; w.c.style.pointerEvents = o > .7 ? '' : 'none';
-    if (o <= .02) return;
-    w.mv.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) perspective(1400px) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+    const d = i - f; w.d = d;
+    if (d < -2.2 || d > 2.2) { if (w.vis !== 0) { w.c.style.visibility = 'hidden'; w.c.classList.remove('main', 'act'); w.vis = 0; } return; }
+    const [dx, dy, sc, op] = kfAt(K, d);
+    const px = mob ? 0 : smx * 10 * (1 - Math.min(1, Math.abs(d))), py = mob ? 0 : smy * 6 * (1 - Math.min(1, Math.abs(d)));
+    w.c.style.transform = `translate3d(calc(${dx.toFixed(2)}vw + ${px.toFixed(1)}px),calc(${dy.toFixed(2)}vh + ${py.toFixed(1)}px),0) scale(${sc.toFixed(4)})`;
+    w.c.style.opacity = op.toFixed(3); w.c.style.zIndex = String(100 - Math.round(Math.abs(d) * 10));
+    w.c.style.visibility = op > .01 ? 'visible' : 'hidden'; w.vis = 1;
+    w.c.classList.toggle('main', Math.abs(d) < .35); w.c.classList.toggle('act', Math.abs(d) < .35 || Math.abs(d - 1) < .35);
   });
 }
 const ct = $('#ct');
