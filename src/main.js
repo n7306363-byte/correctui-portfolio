@@ -319,14 +319,19 @@ P.forEach((p, i) => {
   const lb = li.firstChild; lb.addEventListener('click', () => goTo(wP(i))); w.lb = lb; wlist.appendChild(li);
 });
 wLayout(); addEventListener('resize', wLayout);
-let wOn = -1;
+let wOn = -1, wF = -1, wT = 0;
 function updWk(p, smx, smy) {
   const a = smo(.035, .06, p) * (1 - smo(.485, .515, p));
   document.body.classList.toggle('inwk', a > .02); wk.style.opacity = a; wk.style.visibility = a > .01 ? 'visible' : 'hidden'; wk.style.pointerEvents = a > .6 ? 'auto' : 'none';
   if (a <= .01) return;
   const mob = innerWidth <= 820, K = mob ? KF_M : KF_D;
   const raw = Math.min(1, Math.max(0, (p - W0) / (W1 - W0))) * (WN - 1), base = Math.floor(raw), fr = raw - base;
-  const f = Math.min(WN - 1, base + smo(.22, .78, fr)), on = Math.round(f);
+  const fT = Math.min(WN - 1, base + smo(.1, .9, fr));
+  // slow-motion glide: the conveyor eases toward the scroll position instead of tracking it 1:1
+  const now = performance.now(), dt = Math.min(.1, (now - (wT || now)) / 1000); wT = now;
+  if (wF < 0 || a < .05) wF = fT; else wF += (fT - wF) * (1 - Math.exp(-dt * 2.6));
+  if (Math.abs(fT - wF) < .0005) wF = fT;
+  const f = wF, on = Math.round(f);
   if (on !== wOn) { wOn = on; wC.forEach((w, i) => w.lb.classList.toggle('on', i === on)); wcnt.innerHTML = `<b>${pad2(on + 1)}</b> / ${pad2(WN)}`; }
   wC.forEach((w, i) => {
     const d = i - f; w.d = d;
