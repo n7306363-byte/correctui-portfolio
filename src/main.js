@@ -295,54 +295,68 @@ function updSv(p) {
   
   svDots.forEach((d, i) => d.classList.toggle('on', i === Math.round(f)));
 }
-/* ---------- works: index list + conveyor ---------- */
-const wk = $('#wk'), wstage = $('#wstage'), wlist = $('#wlist'), wcnt = $('#wcnt'); const wC = []; const WN = P.length;
-const W0 = .06, W1 = .47, wP = (i) => W0 + (i / (WN - 1)) * (W1 - W0);
-const pad2 = (n) => String(n).padStart(2, '0');
-// offset keyframes: d = card index - current. [d, dx vw, dy vh, scale, opacity]
-const KF_D = [[-2, 4, -95, .5, 0], [-1, 3, -56, .62, .22], [0, 0, 0, 1, 1], [1, -29.5, 38, .34, 1], [2, -52, 75, .28, 0]];
-const KF_M = [[-2, 0, -90, .6, 0], [-1, 0, -52, .7, .2], [0, 0, 0, 1, 1], [1, -22, 40, .44, 1], [2, -40, 78, .36, 0]];
-const kfAt = (K, d) => { if (d <= K[0][0]) return K[0].slice(1); for (let j = 1; j < K.length; j++) if (d <= K[j][0]) { const A = K[j - 1], B = K[j], u = (d - A[0]) / (B[0] - A[0]); return A.slice(1).map((v, k) => v + (B[k + 1] - v) * u); } return K[K.length - 1].slice(1); };
+/* ---------- works: asymmetric drag gallery ---------- */
+// One endless strip. Scroll and drag move it; a card's size depends only on how far it is from the middle of the screen.
+const wk = $('#wk'), wstage = $('#wstage'), wcnt = $('#wcnt'); const WN = P.length, wC = [];
+const W0 = .06, W1 = .47;
+// per project: [width, vertical shift in % of screen height, colour behind an inset screenshot]
+const WG = [[344, 0], [272, 5, 'linear-gradient(160deg,#7c4dff,#4a1fb8)'], [304, -4], [336, 1], [264, -8], [320, 2, '#12495a'], [280, 6], [308, -5, '#f0b429'], [330, 1]];
+const W_GAP = 14, W_MIN = .24;
+let wLen = 0; const wMid = WG.map(([w]) => { const m = wLen + w / 2; wLen += w + W_GAP; return m; });
+let wG = 1, wVW = 0, wVH = 0, wMob = false, wTab = []; const WSTEP = 4;
 const wLayout = () => {
-  const mob = innerWidth <= 820;
-  wstage.style.setProperty('--mw', mob ? '88vw' : 'min(51vw, 92vh)');
-  wstage.style.setProperty('--cx', mob ? '50vw' : '41vw'); wstage.style.setProperty('--cy', mob ? '40vh' : '45vh');
-  wC.forEach((w) => { const sh = w.scr.clientHeight; w.scr.style.setProperty('--sh', sh + 'px'); const ih = w.img.naturalHeight ? w.scr.clientWidth * w.img.naturalHeight / w.img.naturalWidth : sh * 3; w.scr.style.setProperty('--sd', Math.max(2.5, Math.min(9, (ih - sh) / 260)).toFixed(1) + 's'); });
+  wVW = innerWidth; wVH = innerHeight; wMob = wVW <= 820;
+  wG = Math.min(wVH * (wMob ? .56 : .64) / 1.25, wVW * (wMob ? .7 : .34)) / 344;
+  // strip distance -> screen distance: near the middle 1:1, towards the edges compressed, so neighbours never overlap
+  const R = wMob ? wVW * 2 : wVW; let u = 0; wTab = [0];
+  for (let x = 0; x < wVW; x += WSTEP) { u += WSTEP / (W_MIN + (1 - W_MIN) * (1 - smo(.1 * R, .52 * R, x + WSTEP / 2))); wTab.push(u); }
+  wC.forEach((w) => { const W = w.g[0] * wG, H = W * 1.25; w.W = W; w.H = H; w.dev.style.cssText = `width:${W.toFixed(1)}px;height:${H.toFixed(1)}px;margin:${(-H / 2).toFixed(1)}px 0 0 ${(-W / 2).toFixed(1)}px;${w.g[2] ? `background:${w.g[2]}` : ''}`; });
+  wC.forEach((w) => { const sw = w.scr.clientWidth, sh = w.scr.clientHeight, ih = w.img.naturalWidth ? sw * w.img.naturalHeight / w.img.naturalWidth : sh * 2;
+    w.scr.style.setProperty('--sh', sh + 'px'); w.scr.style.setProperty('--sd', Math.max(1.6, Math.min(9, (ih - sh) / 240)).toFixed(1) + 's'); });
 };
-P.forEach((p, i) => {
-  const c = document.createElement('div'); c.className = 'wc';
-  c.innerHTML = `<button class="dev" type="button" aria-label="${p.name}: לפתיחת סיפור הפרויקט"><span class="scr"><img src="img/full/${p.id}.webp" alt="" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async"></span></button><div class="wcap"><b>${p.name}</b><span>${p.type}</span></div>`;
-  const w = { c, scr: c.querySelector('.scr'), img: c.querySelector('img'), d: 9 };
-  c.querySelector('.dev').addEventListener('click', () => { if (Math.abs(w.d) < .35) openCase(i); else goTo(wP(i)); });
-  w.img.addEventListener('load', () => wLayout()); wstage.appendChild(c); wC.push(w);
-  const li = document.createElement('li'); li.innerHTML = `<button type="button"><i>${pad2(i + 1)}</i><span>${p.name}</span></button>`;
-  const lb = li.firstChild; lb.addEventListener('click', () => goTo(wP(i))); w.lb = lb; wlist.appendChild(li);
+const wX = (u) => { const m = Math.abs(u), n = wTab.length - 1; let x; if (m >= wTab[n]) x = n * WSTEP + (m - wTab[n]) * W_MIN; else { let lo = 0, hi = n; while (hi - lo > 1) { const k = (lo + hi) >> 1; if (wTab[k] <= m) lo = k; else hi = k; } x = (lo + (m - wTab[lo]) / (wTab[hi] - wTab[lo])) * WSTEP; } return u < 0 ? -x : x; };
+let wPos = null, wOff = 0, wT = 0, wOn = -1, wDrag = null, wMoved = false, wFast = 0;
+// two copies of the set keep the strip endless on very wide screens
+for (let k = 0; k < 2; k++) P.forEach((p, i) => {
+  const c = document.createElement('div'); c.className = 'wc' + (WG[i][2] ? ' ins' : ''); if (k) c.setAttribute('aria-hidden', 'true');
+  c.innerHTML = `<button class="dev" type="button"${k ? ' tabindex="-1"' : ''} aria-label="${p.name}: לפתיחת סיפור הפרויקט"><span class="scr"><img src="img/full/${p.id}.webp" alt="" draggable="false" decoding="async"></span></button><div class="wcap">${p.name}<i aria-hidden="true">↖</i></div>`;
+  const w = { c, i, k, g: WG[i], dev: c.querySelector('.dev'), scr: c.querySelector('.scr'), img: c.querySelector('img'), cap: c.querySelector('.wcap'), s: 0, d: 0 };
+  w.dev.addEventListener('click', () => { if (wMoved) return; if (w.s > .5) openCase(i); else { wOff += w.d; wFast = 0; } });
+  w.dev.addEventListener('focus', () => { if (w.dev.matches(':focus-visible') && w.s < .8) wOff += w.d; });
+  if (!k) w.img.addEventListener('load', wLayout); wstage.appendChild(c); wC.push(w);
 });
 wLayout(); addEventListener('resize', wLayout);
-let wOn = -1, wF = -1, wT = 0;
-function updWk(p, smx, smy) {
+wk.addEventListener('pointerdown', (e) => { if (e.button) return; wMoved = false; wDrag = { id: e.pointerId, x0: e.clientX, x: e.clientX, t: performance.now(), v: 0 }; });
+addEventListener('pointermove', (e) => {
+  if (!wDrag || e.pointerId !== wDrag.id) return;
+  if (!wMoved) { if (Math.abs(e.clientX - wDrag.x0) < 7) return; wMoved = true; wk.classList.add('drag'); wDrag.x = e.clientX; }
+  const now = performance.now(), du = (e.clientX - wDrag.x) / wG; wOff += du; wFast = 1;
+  wDrag.v = wDrag.v * .6 + (du / Math.max(4, now - wDrag.t)) * .4; wDrag.x = e.clientX; wDrag.t = now;
+});
+const wDrop = (e) => { if (!wDrag || e.pointerId !== wDrag.id) return; if (wMoved && performance.now() - wDrag.t < 90) wOff += Math.max(-520, Math.min(520, wDrag.v * 260)); wDrag = null; wk.classList.remove('drag'); };
+addEventListener('pointerup', wDrop); addEventListener('pointercancel', wDrop);
+wk.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); wOff -= e.deltaX / wG; wFast = 1; }, { passive: false });
+function updWk(p) {
   const a = smo(.035, .06, p) * (1 - smo(.485, .515, p));
   document.body.classList.toggle('inwk', a > .02); wk.style.opacity = a; wk.style.visibility = a > .01 ? 'visible' : 'hidden'; wk.style.pointerEvents = a > .6 ? 'auto' : 'none';
-  if (a <= .01) return;
-  const mob = innerWidth <= 820, K = mob ? KF_M : KF_D;
-  const raw = Math.min(1, Math.max(0, (p - W0) / (W1 - W0))) * (WN - 1), base = Math.floor(raw), fr = raw - base;
-  const fT = Math.min(WN - 1, base + smo(.1, .9, fr));
-  // slow-motion glide: the conveyor eases toward the scroll position instead of tracking it 1:1
+  if (a <= .01) { wPos = null; return; }
+  const t = Math.min(1, Math.max(0, (p - W0) / (W1 - W0))), goal = wMid[0] + t * (wMid[WN - 1] - wMid[0]) + wOff;
   const now = performance.now(), dt = Math.min(.1, (now - (wT || now)) / 1000); wT = now;
-  if (wF < 0 || a < .05) wF = fT; else wF += (fT - wF) * (1 - Math.exp(-dt * 2.6));
-  if (Math.abs(fT - wF) < .0005) wF = fT;
-  const f = wF, on = Math.round(f);
-  if (on !== wOn) { wOn = on; wC.forEach((w, i) => w.lb.classList.toggle('on', i === on)); wcnt.innerHTML = `<b>${pad2(on + 1)}</b> / ${pad2(WN)}`; }
-  wC.forEach((w, i) => {
-    const d = i - f; w.d = d;
-    if (d < -2.2 || d > 2.2) { if (w.vis !== 0) { w.c.style.visibility = 'hidden'; w.c.classList.remove('main', 'act'); w.vis = 0; } return; }
-    const [dx, dy, sc, op] = kfAt(K, d);
-    const px = mob ? 0 : smx * 10 * (1 - Math.min(1, Math.abs(d))), py = mob ? 0 : smy * 6 * (1 - Math.min(1, Math.abs(d)));
-    w.c.style.transform = `translate3d(calc(${dx.toFixed(2)}vw + ${px.toFixed(1)}px),calc(${dy.toFixed(2)}vh + ${py.toFixed(1)}px),0) scale(${sc.toFixed(4)})`;
-    w.c.style.opacity = op.toFixed(3); w.c.style.zIndex = String(100 - Math.round(Math.abs(d) * 10));
-    w.c.style.visibility = op > .01 ? 'visible' : 'hidden'; w.vis = 1;
-    w.c.classList.toggle('main', Math.abs(d) < .35); w.c.classList.toggle('act', Math.abs(d) < .35 || Math.abs(d - 1) < .35);
-  });
+  if (wPos === null || REDUCED) wPos = goal; else wPos += (goal - wPos) * (1 - Math.exp(-dt * (wDrag && wMoved ? 16 : wFast ? 5 : 3)));
+  if (wFast && !wDrag && Math.abs(goal - wPos) < 1) wFast = 0;
+  const L2 = wLen * 2, cy = wVH * (wMob ? .44 : .45); let on = 0, best = 1e9;
+  for (const w of wC) {
+    let d = (wMid[w.i] + w.k * wLen - wPos) % L2; if (d > wLen) d -= L2; else if (d < -wLen) d += L2; w.d = d;
+    if (Math.abs(d) < best) { best = Math.abs(d); on = w.i; }
+    const c = d * wG, l = wX(c - w.W / 2), r = wX(c + w.W / 2), x = wVW / 2 - (l + r) / 2, s = (r - l) / w.W; w.s = s;
+    const vis = x + (r - l) / 2 > -20 && x - (r - l) / 2 < wVW + 20; if (vis !== w.vis) { w.vis = vis; w.c.style.visibility = vis ? 'visible' : 'hidden'; }
+    if (!vis) continue;
+    w.c.style.transform = `translate3d(${x.toFixed(1)}px,${(cy + w.g[1] * wVH / 100).toFixed(1)}px,0)`;
+    w.dev.style.transform = `scale(${s.toFixed(4)})`;
+    w.cap.style.transform = `translate3d(0,${(w.H * s / 2 + 16).toFixed(1)}px,0)`; w.cap.style.opacity = smo(.6, .8, s).toFixed(2);
+    w.c.classList.toggle('big', s > .5);
+  }
+  if (on !== wOn) { wOn = on; const n2 = (n) => String(n).padStart(2, '0'); wcnt.innerHTML = `<b>${n2(on + 1)}</b> / ${n2(WN)}`; }
 }
 const ct = $('#ct');
 function updCt(p) {
