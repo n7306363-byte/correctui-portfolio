@@ -6,6 +6,7 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 
 const $ = (s) => document.querySelector(s);
+import { initDemo } from './demo.js';
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const P = [
   { id:'turnkey', img:'img/turnkey.jpg', name:'TurnKey Lender', type:'אתר', client:'TurnKey Lender', when:'יולי–אוגוסט 2026', role:'איפיון, עיצוב', url:'https://correctui.co.il/turnkey-lender/', text:'ספקית בינלאומית של פתרונות אוטומציה לתעשיית ההלוואות פנתה אלינו לעיצוב מחדש של האתר הראשי. המטרות: לשפר את חוויית המשתמש וההצגה הכללית, להקל על שיעורי המרה גבוהים יותר ולחזק את תדמית המותג.' },
@@ -25,8 +26,15 @@ const DESC = {"turnkey": ["Turnkey Lender היא ספקית בינלאומית �
 /* ---------- chapters & path ---------- */
 const CH = [
   { s: 0.00, n: 'פתיחה' }, { s: 0.06, n: 'העבודות' }, { s: 0.55, n: 'מה אני עושה' },
-  { s: 0.875, n: 'אודות' }, { s: 0.975, n: 'בואו נדבר' }
+  { s: 0.855, n: 'מערכות חכמות', sy: .34 }, { s: 0.875, n: 'אודות' }, { s: 0.975, n: 'בואו נדבר' }
 ];
+/* The white 'smart systems' sheet is an extra stretch of scroll inserted at SY_P. The page scroll q (0..1) covers everything;
+   p, the original journey position, stands still while the sheet is on. */
+const SY_P = .855, SY_X = 270, SY_L = 949, SY_T = SY_L + SY_X; // vh
+const pOf = (q) => { const v = q * SY_T; return v <= SY_P * SY_L ? v / SY_L : v <= SY_P * SY_L + SY_X ? SY_P : (v - SY_X) / SY_L; };
+const syOf = (q) => Math.min(1, Math.max(0, (q * SY_T - SY_P * SY_L) / SY_X));
+const qOf = (p) => (p <= SY_P ? p * SY_L : p * SY_L + SY_X) / SY_T;
+CH.forEach((c) => { c.q = c.sy ? (SY_P * SY_L + c.sy * SY_X) / SY_T : qOf(c.s); });
 const WORK_Z0 = -282, WORK_DZ = -15, HX0 = -.35, HXS = 1.05, HXT = .022; const WORK_END = WORK_Z0 + (P.length - 1) * WORK_DZ - 5;
 const WAY = [[0,-238],[0.06,-262],[0.5,WORK_END],[0.84,WORK_END-22],[1,WORK_END-38]];
 const zAt = (p) => { for (let i = 1; i < WAY.length; i++) if (p <= WAY[i][0]) { const a = WAY[i-1], b = WAY[i]; return a[1] + (b[1]-a[1]) * ((p-a[0])/(b[0]-a[0])); } return WAY[WAY.length-1][1]; };
@@ -226,7 +234,7 @@ const fin = new ShaderPass({
 }); composer.addPass(fin);
 
 /* ---------- state, input ---------- */
-let target = 0, pS = 0, prevP = 0, vel = 0, chap = -1, intro = 0, entered = false, mx = 0, my = 0, smx = 0, smy = 0, hov = -1, near = -1;
+let target = 0, qS = 0, pS = 0, prevP = 0, vel = 0, chap = -1, intro = 0, entered = false, mx = 0, my = 0, smx = 0, smy = 0, hov = -1, near = -1;
 const mouse = new THREE.Vector2(9, 9), ray = new THREE.Raycaster();
 const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
 const readScroll = () => { target = Math.min(1, Math.max(0, scrollY / maxScroll())); };
@@ -240,7 +248,7 @@ addEventListener('resize', () => {
 
 /* ---------- HUD ---------- */
 const idx = $('#index');
-CH.slice(1).forEach((c, k) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<span>0${k + 1}</span>${c.n}`; b.addEventListener('click', () => goTo(c.s)); idx.appendChild(b); });
+CH.slice(1).forEach((c, k) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<span>0${k + 1}</span>${c.n}`; b.addEventListener('click', () => goTo(c.q)); idx.appendChild(b); });
 const idxB = [...idx.children];
 function goTo(p) { scrollTo({ top: p * maxScroll() + 2, behavior: REDUCED ? 'auto' : 'smooth' }); }
 function setChap(i) {
@@ -276,7 +284,7 @@ $('#brand').addEventListener('click', (e) => { e.preventDefault(); goTo(0); });
 /* ---------- project reveal card ---------- */
 const sv = $('#sv'), tr = $('#tr'), svCards = [...tr.children], svDots = [...$('#sprog').children];
 const smo = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-document.querySelectorAll('#sv [data-go],#ab [data-go],#hero [data-go]').forEach((b) => b.addEventListener('click', () => goTo(CH[+b.dataset.go].s)));
+document.querySelectorAll('#sv [data-go],#ab [data-go],#hero [data-go]').forEach((b) => b.addEventListener('click', () => goTo(CH[+b.dataset.go].q)));
 let svOn = false;
 const stgs = [...document.querySelectorAll('.stg')];
 function fitStg() { stgs.forEach((s) => { const r = s.parentElement; if (r.clientWidth) s.style.setProperty('--k', Math.min(r.clientWidth / 1090, r.clientHeight / 560)); }); }
@@ -400,6 +408,15 @@ $('#cform').addEventListener('submit', async (e) => {
   } finally { btn.disabled = false; lbl.textContent = 'שליחה'; }
 });
 $('#cagain').addEventListener('click', () => { const f = $('#cform'); f.classList.remove('sent'); $('#cok').hidden = true; });
+/* ---------- smart systems: the sheet rises, holds, and lifts off ---------- */
+const sy = $('#sy'), demo = initDemo(sy); let syFull = false;
+function updSy(t, dt) {
+  const inn = REDUCED ? (t > .1 ? 1 : 0) : smo(0, .24, t), out = REDUCED ? (t > .9 ? 1 : 0) : smo(.8, 1, t), y = (1 - inn) - out, on = Math.abs(y) < .999;
+  sy.style.visibility = on ? 'visible' : 'hidden'; syFull = Math.abs(y) < .0005; document.body.classList.toggle('insy', on && y < .06 && y > -.93); document.body.classList.toggle('sytr', on && Math.abs(y) > .02 && Math.abs(y) < .98);
+  if (!on) return;
+  sy.style.transform = `translate3d(0,${(y * 100).toFixed(3)}%,0)`; const r = Math.min(1, Math.abs(y) * 6) * 40; sy.style.borderRadius = y > 0 ? `${r}px ${r}px 0 0` : `0 0 ${r}px ${r}px`;
+  if (inn > .75 && out < .6) demo.tick(dt);
+}
 const ab = $('#ab');
 function updAb(p) {
   const a = smo(.855, .88, p) * (1 - smo(.935, .955, p));
@@ -439,7 +456,7 @@ function ready() {
   setPct(100); ldReady = true; $('#enter').classList.add('on');
 }
 $('#enter').addEventListener('click', () => {
-  entered = true; document.body.classList.remove('lock'); $('#loader').classList.add('out'); intro = REDUCED ? 1 : 0; readScroll(); pS = target;
+  entered = true; document.body.classList.remove('lock'); $('#loader').classList.add('out'); intro = REDUCED ? 1 : 0; readScroll(); qS = target; pS = pOf(qS);
 });
 
 function frame() {
@@ -447,7 +464,7 @@ function frame() {
   if (entered && intro < 1) intro = Math.min(1, intro + dt / 3.2);
   const ie = 1 - Math.pow(1 - intro, 3);
   const k = REDUCED ? 1 : 1 - Math.exp(-dt * 3.2);
-  pS += (target - pS) * k; vel += ((Math.abs(pS - prevP) / Math.max(dt, 1e-3)) * 9 - vel) * (1 - Math.exp(-dt * 6)); prevP = pS;
+  qS += (target - qS) * k; pS = pOf(qS); const syS = syOf(qS); vel += ((Math.abs(pS - prevP) / Math.max(dt, 1e-3)) * 9 - vel) * (1 - Math.exp(-dt * 6)); prevP = pS;
   const z = zAt(pS) + (1 - ie) * 18;
   smx += (mx - smx) * (1 - Math.exp(-dt * 3)); smy += (my - smy) * (1 - Math.exp(-dt * 3));
   const sm0 = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -459,15 +476,15 @@ function frame() {
   camera.lookAt(sway * .4 + smx * 1.2, -smy * .5 * (1 - wb) - 0.9 * wb - (camera.aspect < .9 ? 3.3 * tun : 0), z - 12); camera.rotation.z += Math.sin(z * .02) * .03 * (1 - tun) + Math.sin(z * .011) * .075 * tun - smx * .02;
 
   // chapter
-  let c = 0; for (let i = 0; i < CH.length; i++) if (pS >= CH[i].s - 0.001) c = i; setChap(c);
-  $('#rp').style.height = (pS * 100) + '%'; $('#scrollhint').style.opacity = pS < 0.02 && entered ? 1 : 0;
+  let c = 0; for (let i = 0; i < CH.length; i++) if (qS >= CH[i].q - (CH[i].sy ? .04 : .003)) c = i; setChap(c);
+  $('#rp').style.height = (qS * 100) + '%'; $('#scrollhint').style.opacity = pS < 0.02 && entered ? 1 : 0;
 
   // core stays ahead of the viewer
   core.position.set(camera.position.x * .5, camera.position.y * .5, z - 17); core.rotation.z = Math.sin(T * .2) * .03 + pS * .35;
   halo.material.opacity = .3 + Math.sin(T * 1.3) * .05; const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }; const cs = 1 - .7 + sm(.9, .97, pS) * .7; core.scale.setScalar(cs);
   dustMat.uniforms.time.value = T;
 
-  updWk(pS, smx, smy); updSv(pS); updAb(pS); updCt(pS); updHero(pS, T, dt);
+  updWk(pS, smx, smy); updSv(pS); updSy(syS, dt); updAb(pS); updCt(pS); updHero(pS, T, dt);
   // ring
   shards.rotation.z = T * .08; shards.rotation.x = Math.sin(T * .15) * .25; shards.rotation.y = Math.cos(T * .12) * .25;
   // think
@@ -509,8 +526,8 @@ function frame() {
   curP.x += (curT.x - curP.x) * .22; curP.y += (curT.y - curP.y) * .22; cur.style.transform = `translate(${curP.x}px,${curP.y}px)`; cur.classList.toggle('big', h >= 0);
   document.body.style.cursor = h >= 0 ? 'pointer' : '';
   fin.uniforms.time.value = T; fin.uniforms.vel.value = REDUCED ? 0 : Math.min(1, vel * 0.5); fin.uniforms.fade.value = entered ? Math.min(1, intro * 2.2) : 0;
-  composer.render(dt); requestAnimationFrame(frame);
+  if (!syFull) composer.render(dt); requestAnimationFrame(frame); // nothing to draw behind the opaque white sheet
 }
 setChap(0); requestAnimationFrame(frame);
 if (!total) ready();
-window.__j = { get p() { return pS; }, set: (p) => { target = p; pS = p; } };
+window.__j = { get p() { return pS; }, get q() { return qS; }, qOf, sy: (y) => (SY_P * SY_L + y * SY_X) / SY_T, demo, set: (q) => { target = q; qS = q; pS = pOf(q); } };
