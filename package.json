@@ -10,7 +10,6 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "esbuild": "^0.28.2",
-    "three": "^0.170.0"
+    "esbuild": "^0.28.2"
   }
 }
