@@ -7,6 +7,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 
 const $ = (s) => document.querySelector(s);
 import { initDemo } from './demo.js';
+import { initTree } from './tree.js';
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const P = [
   { id:'turnkey', img:'img/turnkey.jpg', name:'TurnKey Lender', type:'אתר', client:'TurnKey Lender', when:'יולי–אוגוסט 2026', role:'איפיון, עיצוב', url:'https://correctui.co.il/turnkey-lender/', text:'ספקית בינלאומית של פתרונות אוטומציה לתעשיית ההלוואות פנתה אלינו לעיצוב מחדש של האתר הראשי. המטרות: לשפר את חוויית המשתמש וההצגה הכללית, להקל על שיעורי המרה גבוהים יותר ולחזק את תדמית המותג.' },
@@ -292,15 +293,14 @@ const scls = [...document.querySelectorAll('#sv .scl')];
 function fitScl() { scls.forEach((c) => { if (!c.clientHeight) return; c.classList.remove('c1', 'c2', 'c3', 'c4');
   for (const k of ['c1', 'c2', 'c3', 'c4']) { if (c.scrollHeight <= c.clientHeight + 1) break; c.classList.add(k); } }); }
 addEventListener('resize', () => { fitStg(); fitScl(); }); document.fonts && document.fonts.ready.then(() => fitScl());
-function updSv(p) {
+const SV0 = .545, SV1 = .81, tree = initTree(sv, { REDUCED, goTo: (p) => goTo(qOf(p)), P0: SV0, P1: SV1 });
+function updSv(p, dt) {
   const a = smo(.5, .535, p) * (1 - smo(.83, .855, p));
   document.body.classList.toggle('insv', a > .02); sv.style.opacity = a; sv.style.visibility = a > .01 ? 'visible' : 'hidden'; sv.style.pointerEvents = a > .6 ? 'auto' : 'none';
   if (a <= .01) return; fitStg(); if (!scls.fitted) { fitScl(); scls.fitted = 1; }
-  const t = Math.min(1, Math.max(0, (p - .545) / (.8 - .545))), N = svCards.length;
-  const step = svCards[0].offsetWidth + (innerWidth < 820 ? 40 : 40);
-  tr.style.transform = `translate3d(${t * step * (N - 1)}px,0,0)`;
-  const f = t * (N - 1);
-  
+  if (innerWidth > 820) return tree.tick((p - SV0) / (SV1 - SV0), dt);
+  tree.off(); const t = Math.min(1, Math.max(0, (p - .545) / (.8 - .545))), f = t * (svCards.length - 1);
+  tr.style.transform = `translate3d(${f * (svCards[0].offsetWidth + 40)}px,0,0)`;
   svDots.forEach((d, i) => d.classList.toggle('on', i === Math.round(f)));
 }
 /* ---------- works: asymmetric drag gallery ---------- */
@@ -484,7 +484,7 @@ function frame() {
   halo.material.opacity = .3 + Math.sin(T * 1.3) * .05; const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }; const cs = 1 - .7 + sm(.9, .97, pS) * .7; core.scale.setScalar(cs);
   dustMat.uniforms.time.value = T;
 
-  updWk(pS, smx, smy); updSv(pS); updSy(syS, dt); updAb(pS); updCt(pS); updHero(pS, T, dt);
+  updWk(pS, smx, smy); updSv(pS, dt); updSy(syS, dt); updAb(pS); updCt(pS); updHero(pS, T, dt);
   // ring
   shards.rotation.z = T * .08; shards.rotation.x = Math.sin(T * .15) * .25; shards.rotation.y = Math.cos(T * .12) * .25;
   // think
@@ -530,4 +530,4 @@ function frame() {
 }
 setChap(0); requestAnimationFrame(frame);
 if (!total) ready();
-window.__j = { get p() { return pS; }, get q() { return qS; }, qOf, sy: (y) => (SY_P * SY_L + y * SY_X) / SY_T, demo, set: (q) => { target = q; qS = q; pS = pOf(q); } };
+window.__j = { tree, get p() { return pS; }, get q() { return qS; }, qOf, sy: (y) => (SY_P * SY_L + y * SY_X) / SY_T, demo, set: (q) => { target = q; qS = q; pS = pOf(q); } };
