@@ -394,9 +394,9 @@ body.inwk #chap,body.inwk #pc,body.inwk #scrollhint,body.inwk #links,body.inwk #
 @media (min-width:821px){
 #sv .sh,#sv .vp,#sv .tr{display:contents}#sv #tw h2 .it,#sv #sprog{display:none}#tcv,.tlogo{display:block}
 #sv #tree{position:absolute;inset:0}#gl{transition:opacity .6s}body.insv #gl{opacity:.4}#tcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#sv #tw{position:absolute;inset:0;will-change:transform}#sv #tw h2{position:absolute;left:0;right:0;text-align:center;font-size:clamp(34px,min(5vw,9vh),78px)}
+#sv #tw{position:absolute;inset:0;}#sv #tw h2{position:absolute;right:40px;transform:translateY(-50%);font-size:clamp(28px,3vw,46px)}
 .tlogo{position:absolute;display:block;height:auto}
-.tnd{position:absolute;transform:translate(-50%,-50%);height:34px;padding:0 17px;border-radius:17px;display:grid;place-items:center;font-size:16px;color:#9b97a8;background:#0d0b14;border:1px solid rgba(155,125,255,.28);transition:color .4s,border-color .4s,box-shadow .5s}.tnd.on{color:#fff;border-color:#b98cff;box-shadow:0 0 0 4px rgba(150,100,255,.13),0 0 34px rgba(165,100,255,.5)}
+.tnd{position:absolute;transform:translate(-50%,-50%);height:24px;padding:0 11px;border-radius:12px;display:grid;place-items:center;font-size:13px;color:#9b97a8;background:#0d0b14;border:1px solid rgba(155,125,255,.28);transition:color .4s,border-color .4s,box-shadow .5s}.tnd.on{color:#fff;border-color:#b98cff;box-shadow:0 0 18px rgba(165,100,255,.45)}
 #sv #tree .sc{position:absolute;height:auto;display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(120px,1fr);border-radius:28px;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 calc(var(--b,0)*70px) rgba(165,100,255,calc(var(--b,0)*.5));background:linear-gradient(#101012,#0d0d0f) padding-box,linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.06)) border-box;transition:filter .45s}
 #sv #tree .sc.lit{background:linear-gradient(#101012,#0d0d0f) padding-box,linear-gradient(180deg,#b98cff,rgba(165,110,255,.32) 34%,rgba(255,255,255,.08) 62%,rgba(155,107,255,.6)) border-box}
 #sv #tree .scl{border:0;padding:26px 26px 22px;overflow:visible;background:none;transition:opacity .6s}#sv #tree .sc:not(.lit) .scl{opacity:.5}
@@ -405,7 +405,7 @@ body.inwk #chap,body.inwk #pc,body.inwk #scrollhint,body.inwk #links,body.inwk #
 #sv #tree .scr{display:block;min-height:0;border-top:1px solid rgba(255,255,255,.07);transition:filter .8s}#sv #tree .sc:not(.lit) .scr{filter:grayscale(1) brightness(.45)}#sv #tree .sc:not(.lit) .stg *{animation-play-state:paused}
 #sv #tree .sc:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(190,140,255,.1) 47%,rgba(255,235,255,.4) 50%,transparent 51%);background-size:100% 200%;background-position:0 100%;opacity:0}#sv #tree .sc.lit:after{animation:tswp 1s cubic-bezier(.4,0,.3,1)}
 #sv #tree.hv .sc:not(:hover){filter:brightness(.6)}
-#sv .lgm{bottom:26px}#brand{transition:opacity .35s}body.insv.svlogo #brand{opacity:0;pointer-events:none}body.insv #count,body.insv #rail{opacity:0!important}body.insv.svdeep #index{opacity:0;pointer-events:none}
+#sv .lgm{bottom:26px}#brand{transition:opacity .35s}body.insv #brand{opacity:0;pointer-events:none}body.insv #count,body.insv #rail{opacity:0!important}body.insv.svlow #index{opacity:0;pointer-events:none}
 }
 @media (min-width:821px) and (max-width:1180px){#sv #tree .scl{padding:20px 18px 18px}#sv #tree .bt{padding:0 10px;font-size:13px}#sv #tree .bt i{margin:0 7px 0 1px}#sv #tree .sc p{font-size:14px}}
 @media (min-width:821px) and (max-height:800px){#sv #tree .scl{position:relative;padding:18px 24px 16px}#sv #tree .num{position:absolute;left:24px;top:20px;margin:0;font-size:40px}#sv #tree h3{font-size:32px}#sv #tree .sc p{font-size:14px;line-height:1.45;margin-top:8px}#sv #tree .btns{margin-top:12px}#sv #tree .bt{height:38px}#sv #tree .sc{grid-template-rows:auto minmax(90px,1fr)}}
