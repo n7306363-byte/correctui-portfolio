@@ -7,7 +7,7 @@ const N = 72, STR = 3;
 
 export function initTree(sv, { REDUCED, goTo, P0, P1 }) {
   const $ = (s) => sv.querySelector(s), root = $('#tree'), cv = $('#tcv'), g = cv.getContext('2d'), h2 = $('h2'), logo = $('.tlogo');
-  const cards = [...sv.querySelectorAll('.sc')], nds = [...sv.querySelectorAll('.tnd')];
+  const cards = [...sv.querySelectorAll('.sc')], nds = [...sv.querySelectorAll('.tnd')], ps = cards.map((c) => c.querySelector('.scl p'));
   const S = cards.map(() => ({ g: 0, lit: false, sock: 0, boost: 0, pulses: [], next: .3, pts: [], len: 1, rx: 0, ry: 0, trx: 0, try_: 0 }));
   let W = 0, H = 0, dpr = 1, y0 = 0, T = 0, throb = 0, hover = -1, sparks = [], ready = false;
 
@@ -20,8 +20,9 @@ export function initTree(sv, { REDUCED, goTo, P0, P1 }) {
     W = sv.clientWidth; H = sv.clientHeight; dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr;
     const lw = 112, lh = lw * 213 / 1345, foot = H < 760 ? 66 : 80, L = 54, max = 620, ly = 38 + Math.max(0, H - foot - max - 112) * .4;
     logo.style.cssText = `width:${lw}px;left:${(W - lw) / 2}px;top:${ly - lh / 2}px`; h2.style.top = `${ly}px`; y0 = ly + lh / 2 + 7;
-    const top = y0 + L, gap = 16, cw = Math.min(360, (W - 2 * 28 - 2 * gap) / 3), ch = Math.min(max, H - foot - top);
+    const top = y0 + L, gap = cl(W * .04 - 23, 18, 40), cw = Math.min(440, (W - 2 * cl(W * .05 - 27, 24, 60) - 2 * gap) / 3), ch = Math.min(max, H - foot - top);
     const xs = [W / 2 + cw + gap, W / 2, W / 2 - cw - gap]; cards.forEach((c, i) => { c.style.cssText = `width:${cw}px;height:${ch}px;left:${xs[i] - cw / 2}px;top:${top}px`; });
+    ps.forEach((p) => { p.style.minHeight = ''; }); const ph = Math.max(...ps.map((p) => p.offsetHeight)); ps.forEach((p) => { p.style.minHeight = `${ph}px`; }); // buttons line up across the cards
     document.body.classList.toggle('svlow', top < 186 && xs[2] - cw / 2 < 160);
     S.forEach((s, i) => { s.pts = []; const x = xs[i], dx = x - W / 2, ya = y0, h = top - ya;
       for (let k = 0; k <= N; k++) { const u = k / N; let px, py;
@@ -72,6 +73,6 @@ const f = (L - 4) / L; nds[i].style.left = `${x}px`; nds[i].style.top = `${ya + 
     throb *= Math.exp(-dt * 3); const ly = y0; { spot(W / 2, ly - 2, 30 + throb * 14, 9 + throb * 4, .6 + throb * .4); spot(W / 2, ly - 2, 6, 2.5, 1); }
     root.classList.toggle('hv', hover >= 0 && S[hover].lit);
   }, off() { // back to the phone layout: drop every inline style this file set
-    if (!ready) return; ready = false; h2.style.top = ''; hover = -1; root.classList.remove('hv'); document.body.classList.remove('svlow'); cards.forEach((c, i) => { c.removeAttribute('style'); c.classList.remove('lit'); S[i].lit = false; });
+    if (!ready) return; ready = false; h2.style.top = ''; ps.forEach((p) => { p.style.minHeight = ''; }); hover = -1; root.classList.remove('hv'); document.body.classList.remove('svlow'); cards.forEach((c, i) => { c.removeAttribute('style'); c.classList.remove('lit'); S[i].lit = false; });
   }, get dbg() { return { g: S.map((s) => +s.g.toFixed(2)), lit: S.map((s) => s.lit) }; } };
 }
