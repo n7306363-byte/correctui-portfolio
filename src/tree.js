@@ -3,7 +3,7 @@
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smo = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const AT = [[-.12, .015], [.1, .32], [.34, .56]]; // the first card is on when you arrive, the next two follow the scroll
-const N = 72, STR = 4;
+const N = 72, STR = 3;
 
 export function initTree(sv, { REDUCED, goTo, P0, P1 }) {
   const $ = (s) => sv.querySelector(s), root = $('#tree'), cv = $('#tcv'), g = cv.getContext('2d'), h2 = $('h2'), logo = $('.tlogo');
@@ -18,11 +18,11 @@ export function initTree(sv, { REDUCED, goTo, P0, P1 }) {
   // everything fits one screen: title and logo row, short arms, cards, client strip. sizes come from the section, not the window (scrollbar)
   function layout() {
     W = sv.clientWidth; H = sv.clientHeight; dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr;
-    const lw = cl(W * .145, 170, 250), lh = lw * 213 / 1345, ly = H < 760 ? 42 : 52, foot = H < 760 ? 70 : 84;
-    logo.style.cssText = `width:${lw}px;left:${(W - lw) / 2}px;top:${ly - lh / 2}px`; h2.style.top = `${ly}px`; y0 = ly + lh / 2 + 12;
-    const L = cl(H - foot - 650 - y0, H < 760 ? 84 : 112, 190), top = y0 + L, gap = cl(W * .024, 20, 44), cw = Math.min(420, (W - 2 * cl(W * .045, 28, 90) - 2 * gap) / 3), ch = Math.min(650, H - foot - top);
+    const lw = 112, lh = lw * 213 / 1345, foot = H < 760 ? 66 : 80, L = 54, max = 620, ly = 38 + Math.max(0, H - foot - max - 112) * .4;
+    logo.style.cssText = `width:${lw}px;left:${(W - lw) / 2}px;top:${ly - lh / 2}px`; h2.style.top = `${ly}px`; y0 = ly + lh / 2 + 7;
+    const top = y0 + L, gap = 16, cw = Math.min(360, (W - 2 * 28 - 2 * gap) / 3), ch = Math.min(max, H - foot - top);
     const xs = [W / 2 + cw + gap, W / 2, W / 2 - cw - gap]; cards.forEach((c, i) => { c.style.cssText = `width:${cw}px;height:${ch}px;left:${xs[i] - cw / 2}px;top:${top}px`; });
-    document.body.classList.toggle('svlow', top < 186);
+    document.body.classList.toggle('svlow', top < 186 && xs[2] - cw / 2 < 160);
     S.forEach((s, i) => { s.pts = []; const x = xs[i], dx = x - W / 2, ya = y0, h = top - ya;
       for (let k = 0; k <= N; k++) { const u = k / N; let px, py;
         if (!dx) { px = x; py = ya + h * u; }
@@ -30,22 +30,22 @@ export function initTree(sv, { REDUCED, goTo, P0, P1 }) {
         else { px = x; py = ya + h * .52 + h * .48 * (u - .62) / .38; }
         s.pts.push([px, py]); }
       s.nrm = s.pts.map((p, k) => { const a = s.pts[Math.max(0, k - 1)], b = s.pts[Math.min(N, k + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; });
-const f = (L - 34) / L; nds[i].style.left = `${x}px`; nds[i].style.top = `${ya + L * f}px`; nds[i].u = dx ? .62 + .38 * (f - .52) / .48 : f; });
+const f = (L - 4) / L; nds[i].style.left = `${x}px`; nds[i].style.top = `${ya + L * f}px`; nds[i].u = dx ? .62 + .38 * (f - .52) / .48 : f; });
     ready = true;
   }
   const at = (s, u) => { const f = cl(u) * N, k = Math.min(N - 1, Math.floor(f)), r = f - k, a = s.pts[k], b = s.pts[k + 1]; return [a[0] + (b[0] - a[0]) * r, a[1] + (b[1] - a[1]) * r]; };
 
   function cable(s, i) {
-    const env = (u) => Math.pow(Math.sin(Math.PI * cl(u * .94 + .03)), .55), amp = 3 + s.boost * 1.2, n = Math.floor(s.g * N), ya = s.pts[0][1], yb = s.pts[N][1];
+    const env = (u) => Math.pow(Math.sin(Math.PI * cl(u * .94 + .03)), .55), amp = 1.7 + s.boost * .8, n = Math.floor(s.g * N), ya = s.pts[0][1], yb = s.pts[N][1];
     const line = (j, to) => { g.beginPath(); for (let k = 0; k <= to; k++) { const u = k / N, o = j < 0 ? 0 : env(u) * amp * Math.sin(j * Math.PI * 2 / STR + u * 13 - T * (.7 + s.boost)), x = s.pts[k][0] + s.nrm[k][0] * o, y = s.pts[k][1] + s.nrm[k][1] * o; k ? g.lineTo(x, y) : g.moveTo(x, y); } if (to < N && to) { const p = at(s, s.g); g.lineTo(p[0], p[1]); } g.stroke(); };
     g.lineJoin = 'round'; g.lineCap = 'round'; g.globalCompositeOperation = 'source-over'; g.strokeStyle = '#7a62c9'; g.lineWidth = .8; g.globalAlpha = .4; for (let j = 0; j < STR; j++) line(j, N);
     if (n > 0) { const gr = g.createLinearGradient(0, ya, 0, yb); gr.addColorStop(0, '#8f6bff'); gr.addColorStop(.55, '#a56bff'); gr.addColorStop(1, '#e07bff'); g.strokeStyle = gr; g.globalCompositeOperation = 'lighter';
-      g.globalAlpha = .07 + s.boost * .06; g.lineWidth = 13; line(-1, n); g.globalAlpha = .12 + s.boost * .08; g.lineWidth = 6; line(-1, n); g.globalAlpha = .8; g.lineWidth = 1.1; for (let j = 0; j < STR; j++) line(j, n); }
+      g.globalAlpha = .07 + s.boost * .06; g.lineWidth = 8; line(-1, n); g.globalAlpha = .12 + s.boost * .08; g.lineWidth = 4; line(-1, n); g.globalAlpha = .8; g.lineWidth = .9; for (let j = 0; j < STR; j++) line(j, n); }
     g.globalCompositeOperation = 'lighter';
-    for (const p of s.pulses) { for (let k = 0; k < 9; k++) { const u = p.u - k * .011; if (u < 0) break; const q = at(s, u); spot(q[0], q[1], 6 - k * .5, 6 - k * .5, (1 - k / 9) * .7); } const q = at(s, p.u); spot(q[0], q[1], 20, 3.5, .95); spot(q[0], q[1], 13, 13, .4); }
-    if (s.g > .004 && s.g < 1) { const q = at(s, s.g), f = 1 + Math.sin(T * 11 + i) * .08; spot(q[0], q[1], 32 * f, 32 * f, .85); spot(q[0], q[1], 28, 4, 1); }
+    for (const p of s.pulses) { for (let k = 0; k < 9; k++) { const u = p.u - k * .011; if (u < 0) break; const q = at(s, u); spot(q[0], q[1], 6 - k * .5, 6 - k * .5, (1 - k / 9) * .7); } const q = at(s, p.u); spot(q[0], q[1], 12, 2.5, .95); spot(q[0], q[1], 8, 8, .45); }
+    if (s.g > .004 && s.g < 1) { const q = at(s, s.g), f = 1 + Math.sin(T * 11 + i) * .08; spot(q[0], q[1], 18 * f, 18 * f, .9); spot(q[0], q[1], 16, 3, 1); }
     // the socket on top of the card
-    const e = s.pts[N], x = e[0], y = e[1] - 4, w = 20 + s.sock * 4; g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = s.lit ? '#b98cff' : '#3a3352'; g.beginPath(); g.roundRect(x - w, y - 2.5, w * 2, 5, 2.5); g.fill();
+    const e = s.pts[N], x = e[0], y = e[1] - 4;
     if (s.lit) { g.globalCompositeOperation = 'lighter'; spot(x, y, 80 + s.sock * 70, 14 + s.sock * 20, .55 + s.sock * .45); }
   }
 
@@ -65,11 +65,11 @@ const f = (L - 34) / L; nds[i].style.left = `${x}px`; nds[i].style.top = `${ya +
       nds[i].classList.toggle('on', s.g >= nds[i].u); s.sock *= Math.exp(-dt * 2.6); s.boost += ((hover === i ? 1 : 0) - s.boost) * (1 - Math.exp(-dt * 6));
       if (!REDUCED) { s.next -= dt * (1 + s.boost * 1.8); if (s.next <= 0 && s.g > .08) { s.next = 1.5 + Math.random() * .9; s.pulses.push({ u: 0 }); throb = 1; }
         s.pulses = s.pulses.filter((p) => { p.u += dt * (.42 + p.u * .3) * (1 + s.boost * .7); if (p.u < s.g) return true; if (s.lit) s.sock = Math.max(s.sock, .7); return false; }); }
-      const k = 1 - Math.exp(-dt * 8); s.rx += (s.trx - s.rx) * k; s.ry += (s.try_ - s.ry) * k; cards[i].style.transform = REDUCED ? 'none' : `translateY(${((1 - s.g) * 16).toFixed(1)}px) perspective(1300px) rotateX(${s.rx.toFixed(2)}deg) rotateY(${s.ry.toFixed(2)}deg)`; cards[i].style.setProperty('--b', s.sock.toFixed(3));
+      const k = 1 - Math.exp(-dt * 8); s.rx += (s.trx - s.rx) * k; s.ry += (s.try_ - s.ry) * k; cards[i].style.transform = REDUCED ? 'none' : `perspective(1300px) rotateX(${s.rx.toFixed(2)}deg) rotateY(${s.ry.toFixed(2)}deg)`; cards[i].style.setProperty('--b', s.sock.toFixed(3));
       cable(s, i);
     });
     g.globalCompositeOperation = 'lighter'; sparks = sparks.filter((p) => { p.l -= dt; p.vy += 420 * dt; p.x += p.vx * dt; p.y += p.vy * dt; if (p.l > 0) spot(p.x, p.y, 4, 4, p.l * 1.6); return p.l > 0; });
-    throb *= Math.exp(-dt * 3); const ly = y0; { spot(W / 2, ly - 2, 50 + throb * 24, 15 + throb * 7, .6 + throb * .4); spot(W / 2, ly - 2, 9, 3.5, 1); }
+    throb *= Math.exp(-dt * 3); const ly = y0; { spot(W / 2, ly - 2, 30 + throb * 14, 9 + throb * 4, .6 + throb * .4); spot(W / 2, ly - 2, 6, 2.5, 1); }
     root.classList.toggle('hv', hover >= 0 && S[hover].lit);
   }, off() { // back to the phone layout: drop every inline style this file set
     if (!ready) return; ready = false; h2.style.top = ''; hover = -1; root.classList.remove('hv'); document.body.classList.remove('svlow'); cards.forEach((c, i) => { c.removeAttribute('style'); c.classList.remove('lit'); S[i].lit = false; });
