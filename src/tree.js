@@ -2,10 +2,10 @@
    Desktop only: phones keep the sliding cards, see updSv in main.js. */
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smo = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
-const AT = [[-.12, .015], [.1, .32], [.34, .56]]; // the first card is on when you arrive, the next two follow the scroll
+const AT = [[0, .75], [.4, 1.2], [.85, 1.7]], TEND = 1.8; // seconds: the light runs by itself once you arrive, no scrolling needed
 const N = 72, STR = 3;
 
-export function initTree(sv, { REDUCED, goTo, P0, P1 }) {
+export function initTree(sv, { REDUCED }) {
   const $ = (s) => sv.querySelector(s), root = $('#tree'), cv = $('#tcv'), g = cv.getContext('2d'), h2 = $('h2'), logo = $('.tlogo');
   const cards = [...sv.querySelectorAll('.sc')], nds = [...sv.querySelectorAll('.tnd')], ps = cards.map((c) => c.querySelector('.scl p'));
   const S = cards.map(() => ({ g: 0, lit: false, sock: 0, boost: 0, pulses: [], next: .3, pts: [], len: 1, rx: 0, ry: 0, trx: 0, try_: 0 }));
@@ -52,13 +52,13 @@ const f = (L - 4) / L; nds[i].style.left = `${x}px`; nds[i].style.top = `${ya + 
 
   root.addEventListener('pointerover', (e) => { const c = e.pointerType === 'mouse' && e.target.closest('.sc'); hover = c ? cards.indexOf(c) : -1; });
   root.addEventListener('pointerleave', () => { hover = -1; });
-  cards.forEach((c, i) => { c.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const b = c.getBoundingClientRect(); S[i].try_ = ((e.clientX - b.left) / b.width - .5) * 7; S[i].trx = -((e.clientY - b.top) / b.height - .5) * 5; }); c.addEventListener('pointerleave', () => { S[i].trx = S[i].try_ = 0; });
-    c.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && !S[i].lit) goTo(P0 + (P1 - P0) * [.02, .36, .62][i]); }); });
+  cards.forEach((c, i) => { c.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const b = c.getBoundingClientRect(); S[i].try_ = ((e.clientX - b.left) / b.width - .5) * 7; S[i].trx = -((e.clientY - b.top) / b.height - .5) * 5; }); c.addEventListener('pointerleave', () => { S[i].trx = S[i].try_ = 0; }); });
   addEventListener('resize', () => { if (ready) layout(); });
 
-  return { tick(t, dt) {
+  let t = 0;
+  return { reset() { t = 0; }, tick(dt, go) {
     if (!ready || W !== sv.clientWidth || H !== sv.clientHeight) layout();
-    if (!REDUCED) T += dt;
+    if (REDUCED) t = TEND; else { T += dt; if (go) t = Math.min(TEND, t + dt); }
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, H);
     S.forEach((s, i) => {
       const b = s.pts[N][1]; s.g = smo(...AT[i], t);

@@ -15,14 +15,11 @@ const P = [
   { id:'victory', img:'img/victory.jpg', name:'Victory Park', type:'אתר', client:'RC Victory Park Residences', when:'ספטמבר–אוקטובר 2025', role:'איפיון, עיצוב', url:'https://correctui.co.il/victory-park/', text:'האתר הרשמי של פרויקט נדל״ן יוקרה במוסקבה: דירות למכירה, עיצוב, מיקומים, תשתיות ושירותים.' },
   { id:'premium', img:'img/natan.jpg', res:'הכנסות ×3 תוך פחות מחודש', name:'Premium', type:'חנות אונליין', client:'פרימיום — מגשי פירות', when:'אפריל–מאי 2025', role:'איפיון, עיצוב', url:'https://correctui.co.il/נתן-סיעוד-מערכת-ניהול-עובדים-זרים/', text:'אתר מכר לשירות משלוחי מגשי וסלסלות פירות מעוצבים. האתגר היה להיכנס לשוק רווי באתרים דומים. תוך פחות מחודש מעליית האתר, החברה שילשה את ההכנסות.' },
   { id:'novo', img:'img/novo.jpg', name:'נובו מטבחים', type:'אתר', client:'נובו מטבחים', when:'ספטמבר–אוקטובר 2025', role:'איפיון, עיצוב', url:'https://correctui.co.il/נובו-מטבחים/', text:'התחלתי בהבנת המותג וקהל היעד, בניתי מבנה עמודים ב-wireframes ועיצבתי שפה נקייה ואלגנטית של יוקרה: תמונות גדולות, טיפוגרפיה מאופקת ופלטה מאופקת. בנוסף: התאמה מלאה למובייל, אופטימיזציה לביצועים ו-SEO.' },
-  { id:'pool', img:'img/pool.jpg', name:'פול האוס', type:'אתר', client:'פול האוס — בדק בית', when:'אפריל–מאי 2025', role:'אפיון, עיצוב ופיתוח', url:'https://correctui.co.il/פול-האוס/', text:'אתר בדק בית שנועד לשדר אמינות, דינמיקה ופתיחות: קווים נקיים, טיפוגרפיה מסודרת, מרחבים אווריריים וניגודים רכים.' },
-  { id:'arad', img:'img/arad.jpg', name:'תיירות ערד', type:'אתר', client:'עיריית ערד', when:'ינואר–אפריל 2023', role:'איפיון, עיצוב', url:'https://correctui.co.il/תיירות-ערד-חדש/', text:'העירייה חיפשה סוכנות שתגדיל את הפעילות התיירותית ואת מכירת הכרטיסים לאטרקציות. עיצבתי מסע רגשי בהשראת המדבר: תמונות רחבות, צבעי אדמה חמים וניווט מהיר ללינה, מסלולים, בילוי ואירועים.' },
-  { id:'extal', img:'img/extal.jpg', name:'Extal', type:'אתר', client:'אקסטל — פתרונות אלומיניום', when:'אוגוסט–ספטמבר 2025', role:'איפיון, עיצוב', url:'https://correctui.co.il/extal/', text:'אתר תדמית-קטלוג לחברה שמתמחה בייצור פרופילי אלומיניום, שפונה ללקוחות עסקיים, אדריכלים ומהנדסים.' },
-  { id:'pet', img:'img/pet.jpg', name:'Pet-Store', type:'חנות אונליין', client:'Pet-Store — חנות בעלי חיים', when:'אפריל–יוני 2024', role:'איפיון, עיצוב', url:'https://correctui.co.il/pet-store/', text:'מיתוג חם בהשראת הקשר בין בעלי חיים לבני אדם: צבעים טבעיים, תמונות גדולות והיררכיה ברורה שפותחת עולם של אפשרויות.' }
+  { id:'arad', img:'img/arad.jpg', name:'תיירות ערד', type:'אתר', client:'עיריית ערד', when:'ינואר–אפריל 2023', role:'איפיון, עיצוב', url:'https://correctui.co.il/תיירות-ערד-חדש/', text:'העירייה חיפשה סוכנות שתגדיל את הפעילות התיירותית ואת מכירת הכרטיסים לאטרקציות. עיצבתי מסע רגשי בהשראת המדבר: תמונות רחבות, צבעי אדמה חמים וניווט מהיר ללינה, מסלולים, בילוי ואירועים.' }
 ];
 
-const LIVE = {"turnkey": "https://www.turnkey-lender.com/", "biofor": "https://www.biofor.co.il/", "novo": "https://novok.co.il/", "pool": "https://f-h.team/", "arad": "https://travelarad.co.il/", "extal": "https://extal.com/"};
-const DESC = {"turnkey": ["Turnkey Lender היא ספקית בינלאומית של פתרונות אוטומציה לתעשיית ההלוואות. החברה פנתה אלינו בבקשה לעיצוב מחדש של אתר האינטרנט הראשי שלה. מטרות הפרויקט היו לשפר את עיצוב חוויית המשתמש ואת ההצגה הכללית על מנת להקל על שיעורי המרה גבוהים יותר בקרב לקוחות ולחזק את תדמית המותג."], "rite": ["RiteFlow הוא מוצר SaaS של חברת סטארט-אפ, האתר מציג מוצר טכנולוגי שמטרתו לשפר תהליכים באמצעות <strong>אנליטיקה, אוטומציה ושיתוף פעולה בין צוותים</strong>. באתר מוצגים היתרונות המרכזיים של המערכת, דוגמאות לפיצ'רים, והסבר איך המוצר יכול לעזור לארגונים לנתח נתונים, לייעל עבודה ולשפר ביצועים.", "המבנה של האתר כולל גם אזורי הסבר על הפיצ’רים, קריאות לפעולה (CTA) להורדה או יצירת קשר, והדגמה של ממשק המערכת דרך צילומי מסך של הדשבורד.", "מטרת העיצוב היה ללכת על קו נקי ומינימליסטי, שימוש בטיפוגרפיה מודרנית וגדולה ושימוש ב-כרטיסים (Cards) להצגת מידע בצורה ברורה ונקייה."], "victory": ["האתר הוא <strong>האתר הרשמי של פרויקט נדל״ן יוקרה במוסקבה בשם RC Victory Park Residences</strong> — קומפלקס מגורים גבוה איכותי בקרבת פארק “Victory Park” במוסקבה.", "האתר מציג מידע פרסומי על הדירות למכירה, עיצוב, מיקומים, תשתיות ושירותים בפרויקט, כולל מחירים, תמונות ופרטים ליצירת קשר עם סוכני הנדל״ן."], "premium": ["אתר מכר של שירות משלוחי מגשי וסלסלות פירות מעוצבים, מארזי קינוחים וסושי פירות בישראל. האתר מציע רכישה אונליין של מגוון מוצרים טריים ומתוקים שנועדו ככיבוד, מתנות או לאירוח לאירועים שונים.", "<strong>האתגר היה להכנס לשוק מגשי הפירות שרווי באתרים מאותם הסוג, תוך פחות מחודש מהרגע שהאתר עלה חברת פרימיום שילשה את ההכנסות שלה בעקבות חשיפת הלקוחות שלהם לאתר והצליחה להטביע חותם בשוק מגשי הפירות והסושי </strong>"], "pick": ["חברת PickApp הינה חברה שמתעסקת בניהול מערכי הסעות למגוון תחומים כמו מקומות עבודה, אירועים ולשוק הפרטי.", "לפני שהקמנו את האתר ומערכת הניהול החברה התנהלה דרך אפליקציית הווצאפ והכל היה מסורבל ומסובך בלי תיעודים ואפשרות לעקוב אחרי מערכי ההסעות.", "האתגר היה לאפיין ולעצב מערכת ניהול, אפליקציית ios ו Android ואתר אינטרנט ולהעביר את כלל הלקוחות להשתמש בפלטפורמות השונות.", "תוך כמה חודשים החברה הגדילה את הקפי הלקוחות והפכה להיות חברה ריווחית מה שלפני זה פחות הצליח."], "boxcar": ["באתר הזה חקרתי את עולם הרכב כדי להבין איך לגרום למשתמש הרגשה של תנועה, זרימה, דינמיקה אך גם סדר אמינות וביטחון. האתר עוצב כדי להציג רכבים, מפרטים ותמונות בצורה מושכת ומאורגנת, כך שהמשתמש ירגיש שהוא נכנס לתצוגת מכירות מרהיבה עם תחושת חזות מקצועית וברורה. השתדלתי לאזן בין מראה חזיתי מרשים (תמונות גדולות, גלריות, רקעים דינמיים) לבין קריאות וניווט פשוט כך שהלקוח יוכל להגיע בקלות לרכב שמעוניין בו, לראות תמונות, מפרט, ולהתקדם לרכישה או יצירת קשר."], "biofor": ["כמעצב (UI/UX) של אתר Biofor, שאבתי את ההשראה מעולמות הקוסמטיקה המדעית והשקיפות המדעית שהמותג מייצג.", "בממשק ובבחירות העיצוביות נתתי דגשתי על נקיון ואלגנטיות שימוש בפלטת צבעים מזוככת, מרווחים אוויריים, טיפוגרפיה עדינה וקריאות גבוהה כדי לאפשר למבקרים להתרכז בתוכן ובמסר, ולא להיות מוסחים מעודפי עיצובים.", "לביו פור היה אתר מיושן שהיה צריך לעבור מתיחת פנים משמעותית וכתוצאה מזה ההמרה באתר עלתה משמעותית והמכירות גדלו באופן ניכר."], "novo": ["בתהליך העבודה על האתר התחלתי בהבנת המותג, קהל היעד והמסר המרכזי – יצירת חוויית פרימיום שמדגישה איכות, עיצוב והתאמה אישית. לאחר מכן בניתי מבנה עמודים ברור באמצעות wireframes, כדי לייצר ניווט אינטואיטיבי והיררכיית תוכן נכונה. בשלב העיצוב גיבשתי שפה חזותית נקייה ואלגנטית, עם דגש על תמונות גדולות ואיכותיות, טיפוגרפיה מאופקת ופלטת צבעים שמחזקת תחושת יוקרה ואמינות. בהמשך חיברתי את העיצוב לפיתוח תוך התאמה מלאה למובייל, שילוב קריאות לפעולה ברורות וטפסי יצירת קשר, ולבסוף בוצעו אופטימיזציה לביצועים ו-SEO כדי להבטיח אתר מהיר, נגיש וממוקד בהמרות."], "pool": ["באתר של פול האוס – בדק בית שאבתי השראה מהדיוק, החדשנות והמקצועיות שהחברה רצתה לשדר. המטרה הייתה לעצב אתר שישדר אמינות, דינמיקה ופתיחות כך שהמבקר באתר ירגיש שהוא נכנס לעולם שבו מקצועות הצוות משתלבים בהרמוניה. בממשק דגשתי על איזון בין אלגנטיות למודרניות שימוש בקווים נקיים, טיפוגרפיה ברורה ומסודרת, מרחבים אווריריים וריכוך הניגודים בין אלמנטים חזקים לרקע רך כדי ליצור חוויית גלישה שמזכירה את הערכים של פול האוס: מקצועיות, גמישות ושיתוף פעולה."], "arad": ["תיירות ערד הגיעו אלינו אחרי חיפוש נרחב אחרי סוכנות שתדע לתת מענה לדרישה שלהם להגדלת הייקף הפעילות התיירותית בערד, חשיפת האירועים המתקיימים והגדלת מחזור ממכירת כרטיסים לאטרקציות המוצעות בעיר.", "שאבתי השראה מעולם התיירות המדברי, מהמרחבים הפתוחים, מהאור של השקיעה, מהרוגע של הלילות המדבריים והשפע שבטבע כל זאת כדי להעביר את התחושה שמי שמבקר בערד לא נכנס רק לעיר, אלא למסע רגשי. בממשק עיצבתי מראה שקוף, נעים ועדין, עם דגש על חזות חזקה: תמונות רחבות בעיקר בראש הדף, צבעי אדמה חמים, רקעים דהויים להבלטת התוכן, וצבעי ניגוד עדינים שמכוונים לקריאות.", "<strong>הבנת קהל היעד וחזון התוכן</strong> – הבנתי שמטיילים יזדקקו למידע ברור על לינה, מסלולים, אטרקציות, אירועים. חשוב שהם ירגישו שאפשר \"לצאת מהתרגשות\" כבר מהעמוד הראשי.", "<strong>איפיון חוויית המשתמש (UX)</strong> – הגדרתי שעמוד הבית יקשר את המבקר במהירות לקטגוריות “לינה”, “מסלולים”, “בילוי וקולינריה” ו”אירועים”, כדי שאדם יוכל להגיע למידע שרלוונטי אליו בכמה הקלקות בודדות. ניווט פשוט, מיקומים ברורים של כפתורי קריאה לפעולה (CTA) “ראי פרטים”, “קרא עוד”, “הזמן כרטיסים.", "<strong>עיצוב חזותי (UI)</strong> – בחרתי טיפוגרפיה קריאה אך עם אופי, צבעים שמשלבים גווני קרם, חום, זהב ולבן כדי לתת חמימות, אך גם תחושת אווריריות. תמונות גדולות של נופים, קווי חלוקה שקופים, אייקונים עדינים שמסמנים מסלולים, אטרקציות ותקשורת."], "extal": ["<strong>אתר תדמיתי-תעשייתי של חברה אקסטל שמתמחה בייצור פרופילי אלומיניום ומערכות קשורות</strong>, זהו אתר קטלוג שמציג את מגוון האפשרויות שיש לחברה להציע אתר שפונה בעיקר ללקוחות עסקיים, אדריכלים ומהנדסים."], "pet": ["כמעצב UI/UX של Store-pet, שאבתי השראה מהקשר האמיץ שבין בעלי חיים לבני אדם ומהמיתוג החם שמלווה את עולם החיות שילבתי תחושת חיות, אמינות ונגישות בגוונים רגועים אך עזים. בממשק שמרתי על סדר, קריאות ואווריריות, תוך שימוש בתמונות גדולות וברורות של חיות מחמד, שילוב צבעים טבעיים ונקיים, ושימת דגש על היררכיה ברורה של תוכן כך שהמבקר ירגיש שמיד נפתח בפניו עולם של אפשרויות לרווחת החברים הפרוותיים."]};
+const LIVE = {"turnkey": "https://www.turnkey-lender.com/", "biofor": "https://www.biofor.co.il/", "novo": "https://novok.co.il/", "arad": "https://travelarad.co.il/"};
+const DESC = {"turnkey": ["Turnkey Lender היא ספקית בינלאומית של פתרונות אוטומציה לתעשיית ההלוואות. החברה פנתה אלינו בבקשה לעיצוב מחדש של אתר האינטרנט הראשי שלה. מטרות הפרויקט היו לשפר את עיצוב חוויית המשתמש ואת ההצגה הכללית על מנת להקל על שיעורי המרה גבוהים יותר בקרב לקוחות ולחזק את תדמית המותג."], "rite": ["RiteFlow הוא מוצר SaaS של חברת סטארט-אפ, האתר מציג מוצר טכנולוגי שמטרתו לשפר תהליכים באמצעות <strong>אנליטיקה, אוטומציה ושיתוף פעולה בין צוותים</strong>. באתר מוצגים היתרונות המרכזיים של המערכת, דוגמאות לפיצ'רים, והסבר איך המוצר יכול לעזור לארגונים לנתח נתונים, לייעל עבודה ולשפר ביצועים.", "המבנה של האתר כולל גם אזורי הסבר על הפיצ’רים, קריאות לפעולה (CTA) להורדה או יצירת קשר, והדגמה של ממשק המערכת דרך צילומי מסך של הדשבורד.", "מטרת העיצוב היה ללכת על קו נקי ומינימליסטי, שימוש בטיפוגרפיה מודרנית וגדולה ושימוש ב-כרטיסים (Cards) להצגת מידע בצורה ברורה ונקייה."], "victory": ["האתר הוא <strong>האתר הרשמי של פרויקט נדל״ן יוקרה במוסקבה בשם RC Victory Park Residences</strong> — קומפלקס מגורים גבוה איכותי בקרבת פארק “Victory Park” במוסקבה.", "האתר מציג מידע פרסומי על הדירות למכירה, עיצוב, מיקומים, תשתיות ושירותים בפרויקט, כולל מחירים, תמונות ופרטים ליצירת קשר עם סוכני הנדל״ן."], "premium": ["אתר מכר של שירות משלוחי מגשי וסלסלות פירות מעוצבים, מארזי קינוחים וסושי פירות בישראל. האתר מציע רכישה אונליין של מגוון מוצרים טריים ומתוקים שנועדו ככיבוד, מתנות או לאירוח לאירועים שונים.", "<strong>האתגר היה להכנס לשוק מגשי הפירות שרווי באתרים מאותם הסוג, תוך פחות מחודש מהרגע שהאתר עלה חברת פרימיום שילשה את ההכנסות שלה בעקבות חשיפת הלקוחות שלהם לאתר והצליחה להטביע חותם בשוק מגשי הפירות והסושי </strong>"], "pick": ["חברת PickApp הינה חברה שמתעסקת בניהול מערכי הסעות למגוון תחומים כמו מקומות עבודה, אירועים ולשוק הפרטי.", "לפני שהקמנו את האתר ומערכת הניהול החברה התנהלה דרך אפליקציית הווצאפ והכל היה מסורבל ומסובך בלי תיעודים ואפשרות לעקוב אחרי מערכי ההסעות.", "האתגר היה לאפיין ולעצב מערכת ניהול, אפליקציית ios ו Android ואתר אינטרנט ולהעביר את כלל הלקוחות להשתמש בפלטפורמות השונות.", "תוך כמה חודשים החברה הגדילה את הקפי הלקוחות והפכה להיות חברה ריווחית מה שלפני זה פחות הצליח."], "boxcar": ["באתר הזה חקרתי את עולם הרכב כדי להבין איך לגרום למשתמש הרגשה של תנועה, זרימה, דינמיקה אך גם סדר אמינות וביטחון. האתר עוצב כדי להציג רכבים, מפרטים ותמונות בצורה מושכת ומאורגנת, כך שהמשתמש ירגיש שהוא נכנס לתצוגת מכירות מרהיבה עם תחושת חזות מקצועית וברורה. השתדלתי לאזן בין מראה חזיתי מרשים (תמונות גדולות, גלריות, רקעים דינמיים) לבין קריאות וניווט פשוט כך שהלקוח יוכל להגיע בקלות לרכב שמעוניין בו, לראות תמונות, מפרט, ולהתקדם לרכישה או יצירת קשר."], "biofor": ["כמעצב (UI/UX) של אתר Biofor, שאבתי את ההשראה מעולמות הקוסמטיקה המדעית והשקיפות המדעית שהמותג מייצג.", "בממשק ובבחירות העיצוביות נתתי דגשתי על נקיון ואלגנטיות שימוש בפלטת צבעים מזוככת, מרווחים אוויריים, טיפוגרפיה עדינה וקריאות גבוהה כדי לאפשר למבקרים להתרכז בתוכן ובמסר, ולא להיות מוסחים מעודפי עיצובים.", "לביו פור היה אתר מיושן שהיה צריך לעבור מתיחת פנים משמעותית וכתוצאה מזה ההמרה באתר עלתה משמעותית והמכירות גדלו באופן ניכר."], "novo": ["בתהליך העבודה על האתר התחלתי בהבנת המותג, קהל היעד והמסר המרכזי – יצירת חוויית פרימיום שמדגישה איכות, עיצוב והתאמה אישית. לאחר מכן בניתי מבנה עמודים ברור באמצעות wireframes, כדי לייצר ניווט אינטואיטיבי והיררכיית תוכן נכונה. בשלב העיצוב גיבשתי שפה חזותית נקייה ואלגנטית, עם דגש על תמונות גדולות ואיכותיות, טיפוגרפיה מאופקת ופלטת צבעים שמחזקת תחושת יוקרה ואמינות. בהמשך חיברתי את העיצוב לפיתוח תוך התאמה מלאה למובייל, שילוב קריאות לפעולה ברורות וטפסי יצירת קשר, ולבסוף בוצעו אופטימיזציה לביצועים ו-SEO כדי להבטיח אתר מהיר, נגיש וממוקד בהמרות."], "arad": ["תיירות ערד הגיעו אלינו אחרי חיפוש נרחב אחרי סוכנות שתדע לתת מענה לדרישה שלהם להגדלת הייקף הפעילות התיירותית בערד, חשיפת האירועים המתקיימים והגדלת מחזור ממכירת כרטיסים לאטרקציות המוצעות בעיר.", "שאבתי השראה מעולם התיירות המדברי, מהמרחבים הפתוחים, מהאור של השקיעה, מהרוגע של הלילות המדבריים והשפע שבטבע כל זאת כדי להעביר את התחושה שמי שמבקר בערד לא נכנס רק לעיר, אלא למסע רגשי. בממשק עיצבתי מראה שקוף, נעים ועדין, עם דגש על חזות חזקה: תמונות רחבות בעיקר בראש הדף, צבעי אדמה חמים, רקעים דהויים להבלטת התוכן, וצבעי ניגוד עדינים שמכוונים לקריאות.", "<strong>הבנת קהל היעד וחזון התוכן</strong> – הבנתי שמטיילים יזדקקו למידע ברור על לינה, מסלולים, אטרקציות, אירועים. חשוב שהם ירגישו שאפשר \"לצאת מהתרגשות\" כבר מהעמוד הראשי.", "<strong>איפיון חוויית המשתמש (UX)</strong> – הגדרתי שעמוד הבית יקשר את המבקר במהירות לקטגוריות “לינה”, “מסלולים”, “בילוי וקולינריה” ו”אירועים”, כדי שאדם יוכל להגיע למידע שרלוונטי אליו בכמה הקלקות בודדות. ניווט פשוט, מיקומים ברורים של כפתורי קריאה לפעולה (CTA) “ראי פרטים”, “קרא עוד”, “הזמן כרטיסים.", "<strong>עיצוב חזותי (UI)</strong> – בחרתי טיפוגרפיה קריאה אך עם אופי, צבעים שמשלבים גווני קרם, חום, זהב ולבן כדי לתת חמימות, אך גם תחושת אווריריות. תמונות גדולות של נופים, קווי חלוקה שקופים, אייקונים עדינים שמסמנים מסלולים, אטרקציות ותקשורת."]};
 
 /* ---------- chapters & path ---------- */
 const CH = [
@@ -31,12 +28,23 @@ const CH = [
 ];
 /* The white 'smart systems' sheet is an extra stretch of scroll inserted at SY_P. The page scroll q (0..1) covers everything;
    p, the original journey position, stands still while the sheet is on. */
-const SY_P = .855, SY_X = 270, SY_L = 949, SY_T = SY_L + SY_X; // vh
-const pOf = (q) => { const v = q * SY_T; return v <= SY_P * SY_L ? v / SY_L : v <= SY_P * SY_L + SY_X ? SY_P : (v - SY_X) / SY_L; };
-const syOf = (q) => Math.min(1, Math.max(0, (q * SY_T - SY_P * SY_L) / SY_X));
-const qOf = (p) => (p <= SY_P ? p * SY_L : p * SY_L + SY_X) / SY_T;
-CH.forEach((c) => { c.q = c.sy ? (SY_P * SY_L + c.sy * SY_X) / SY_T : qOf(c.s); });
-const WORK_Z0 = -282, WORK_DZ = -15, HX0 = -.35, HXS = 1.05, HXT = .022; const WORK_END = WORK_Z0 + (P.length - 1) * WORK_DZ - 5;
+// On desktop the three service cards share one screen, so the sheet comes in right after them (at SY_A) and p jumps to SY_P behind it, unseen.
+// Phones slide the cards sideways and need the full stretch, so there SY_A = SY_P.
+const SY_P = .855, SY_X = 270, SY_L = 949; let SY_A = SY_P, SY_T = 0; // vh
+// the works stretch (p .06-.47) was tuned for 9 projects; keep the same scroll per project whatever their number
+const WS0 = .06, WS1 = .47, WSK = P.length / 9, WSC = (WS1 - WS0) * SY_L * (1 - WSK);
+const vOf = (p) => p * SY_L - (Math.min(WS1, Math.max(WS0, p)) - WS0) * SY_L * (1 - WSK);
+const pV = (v) => v <= WS0 * SY_L ? v / SY_L : v < WS1 * SY_L - WSC ? WS0 + (v / SY_L - WS0) / WSK : (v + WSC) / SY_L;
+const pOf = (q) => { const v = q * SY_T, o = v - vOf(SY_A); return o <= 0 ? pV(v) : o < SY_X ? (o < SY_X / 2 ? SY_A : SY_P) : SY_P + (o - SY_X) / SY_L; };
+const syOf = (q) => Math.min(1, Math.max(0, (q * SY_T - vOf(SY_A)) / SY_X));
+const qSy = (y) => (vOf(SY_A) + y * SY_X) / SY_T;
+const qOf = (p) => (p <= SY_A ? vOf(p) : p < SY_P ? vOf(SY_A) : vOf(SY_A) + SY_X + (p - SY_P) * SY_L) / SY_T;
+function setTrack() {
+  const a = innerWidth > 820 ? .572 : SY_P; if (a === SY_A && SY_T) return false;
+  SY_A = a; SY_T = vOf(a) + SY_X + (1 - SY_P) * SY_L; $('#scroller').style.height = `${(SY_T + 101).toFixed(2)}vh`; CH.forEach((c) => { c.q = c.sy ? qSy(c.sy) : qOf(c.s); }); return true;
+}
+setTrack();
+const WORK_Z0 = -282, WORK_DZ = -15, HX0 = -.35, HXS = 1.05, HXT = .022; const WORK_END = WORK_Z0 + 8 * WORK_DZ - 5;
 const WAY = [[0,-238],[0.06,-262],[0.5,WORK_END],[0.84,WORK_END-22],[1,WORK_END-38]];
 const zAt = (p) => { for (let i = 1; i < WAY.length; i++) if (p <= WAY[i][0]) { const a = WAY[i-1], b = WAY[i]; return a[1] + (b[1]-a[1]) * ((p-a[0])/(b[0]-a[0])); } return WAY[WAY.length-1][1]; };
 
@@ -244,7 +252,9 @@ addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth * 2 - 1; my
 const cur = $('#cur'), curT = { x: -50, y: -50 }, curP = { x: -50, y: -50 };
 addEventListener('resize', () => {
   renderer.setSize(innerWidth, innerHeight, false); composer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight;
-  camera.fov = camera.aspect < 0.8 ? 72 : camera.aspect < 1.2 ? 62 : 55; camera.updateProjectionMatrix(); readScroll();
+  camera.fov = camera.aspect < 0.8 ? 72 : camera.aspect < 1.2 ? 62 : 55; camera.updateProjectionMatrix();
+  const p0 = pS, y0 = syOf(qS); if (setTrack() && entered) { qS = y0 > 0 && y0 < 1 ? qSy(y0) : qOf(p0); scrollTo({ top: qS * maxScroll(), behavior: 'instant' }); } // the page got longer or shorter: stay in the same place
+  readScroll();
 }); dispatchEvent(new Event('resize'));
 
 /* ---------- HUD ---------- */
@@ -293,12 +303,12 @@ const scls = [...document.querySelectorAll('#sv .scl')];
 function fitScl() { scls.forEach((c) => { if (!c.clientHeight) return; c.classList.remove('c1', 'c2', 'c3', 'c4');
   for (const k of ['c1', 'c2', 'c3', 'c4']) { if (c.scrollHeight <= c.clientHeight + 1) break; c.classList.add(k); } }); }
 addEventListener('resize', () => { fitStg(); fitScl(); }); document.fonts && document.fonts.ready.then(() => fitScl());
-const SV0 = .545, SV1 = .81, tree = initTree(sv, { REDUCED, goTo: (p) => goTo(qOf(p)), P0: SV0, P1: SV1 });
-function updSv(p, dt) {
-  const a = smo(.5, .535, p) * (1 - smo(.83, .855, p));
-  document.body.classList.toggle('insv', a > .02); sv.style.opacity = a; sv.style.visibility = a > .01 ? 'visible' : 'hidden'; sv.style.pointerEvents = a > .6 ? 'auto' : 'none';
-  if (a <= .01) return; fitStg(); if (!scls.fitted) { fitScl(); scls.fitted = 1; }
-  if (innerWidth > 820) return tree.tick((p - SV0) / (SV1 - SV0), dt);
+const tree = initTree(sv, { REDUCED });
+function updSv(p, dt, cover) { // cover: how much of the screen the white sheet already took; once it is full the cards behind it are switched off
+  const a = cover >= 1 ? 0 : smo(.5, .535, p) * (1 - smo(.83, .855, p));
+  document.body.classList.toggle('insv', a > .02 && cover < .9); sv.style.opacity = a; sv.style.visibility = a > .01 ? 'visible' : 'hidden'; sv.style.pointerEvents = a > .6 ? 'auto' : 'none';
+  if (p < .5) tree.reset(); if (a <= .01) return; fitStg(); if (!scls.fitted) { fitScl(); scls.fitted = 1; }
+  if (innerWidth > 820) return tree.tick(dt, a > .3);
   tree.off(); const t = Math.min(1, Math.max(0, (p - .545) / (.8 - .545))), f = t * (svCards.length - 1);
   tr.style.transform = `translate3d(${f * (svCards[0].offsetWidth + 40)}px,0,0)`;
   svDots.forEach((d, i) => d.classList.toggle('on', i === Math.round(f)));
@@ -308,7 +318,7 @@ function updSv(p, dt) {
 const wk = $('#wk'), wstage = $('#wstage'), wcnt = $('#wcnt'); const WN = P.length, wC = [];
 const W0 = .06, W1 = .47;
 // per project: [width, vertical shift in % of screen height, colour behind an inset screenshot]
-const WG = [[344, 0], [272, 5, 'linear-gradient(160deg,#7c4dff,#4a1fb8)'], [304, -4], [336, 1], [264, -8], [320, 2, '#12495a'], [280, 6], [308, -5, '#f0b429'], [330, 1]];
+const WG = [[344, 0], [272, 5, 'linear-gradient(160deg,#7c4dff,#4a1fb8)'], [304, -4], [336, 1], [264, -8], [280, 6]];
 const W_GAP = 14, W_MIN = .24;
 let wLen = 0; const wMid = WG.map(([w]) => { const m = wLen + w / 2; wLen += w + W_GAP; return m; });
 let wG = 1, wVW = 0, wVH = 0, wMob = false, wTab = []; const WSTEP = 4;
@@ -324,8 +334,9 @@ const wLayout = () => {
 };
 const wX = (u) => { const m = Math.abs(u), n = wTab.length - 1; let x; if (m >= wTab[n]) x = n * WSTEP + (m - wTab[n]) * W_MIN; else { let lo = 0, hi = n; while (hi - lo > 1) { const k = (lo + hi) >> 1; if (wTab[k] <= m) lo = k; else hi = k; } x = (lo + (m - wTab[lo]) / (wTab[hi] - wTab[lo])) * WSTEP; } return u < 0 ? -x : x; };
 let wPos = null, wOff = 0, wT = 0, wOn = -1, wDrag = null, wMoved = false, wFast = 0;
-// two copies of the set keep the strip endless on very wide screens
-for (let k = 0; k < 2; k++) P.forEach((p, i) => {
+// three copies of the set keep the strip endless on very wide screens
+const WK = 3;
+for (let k = 0; k < WK; k++) P.forEach((p, i) => {
   const c = document.createElement('div'); c.className = 'wc' + (WG[i][2] ? ' ins' : ''); if (k) c.setAttribute('aria-hidden', 'true');
   c.innerHTML = `<button class="dev" type="button"${k ? ' tabindex="-1"' : ''} aria-label="${p.name}: לפתיחת סיפור הפרויקט"><span class="scr"><img src="img/full/${p.id}.webp" alt="" draggable="false" decoding="async"></span></button><div class="wcap">${p.name}<i aria-hidden="true">↖</i></div>`;
   const w = { c, i, k, g: WG[i], dev: c.querySelector('.dev'), scr: c.querySelector('.scr'), img: c.querySelector('img'), cap: c.querySelector('.wcap'), s: 0, d: 0 };
@@ -352,9 +363,9 @@ function updWk(p) {
   const now = performance.now(), dt = Math.min(.1, (now - (wT || now)) / 1000); wT = now;
   if (wPos === null || REDUCED) wPos = goal; else wPos += (goal - wPos) * (1 - Math.exp(-dt * (wDrag && wMoved ? 16 : wFast ? 5 : 3)));
   if (wFast && !wDrag && Math.abs(goal - wPos) < 1) wFast = 0;
-  const L2 = wLen * 2, cy = wVH * (wMob ? .44 : .45); let on = 0, best = 1e9;
+  const L2 = wLen * WK, cy = wVH * (wMob ? .44 : .45); let on = 0, best = 1e9;
   for (const w of wC) {
-    let d = (wMid[w.i] + w.k * wLen - wPos) % L2; if (d > wLen) d -= L2; else if (d < -wLen) d += L2; w.d = d;
+    let d = (wMid[w.i] + w.k * wLen - wPos) % L2; if (d > L2 / 2) d -= L2; else if (d < -L2 / 2) d += L2; w.d = d;
     if (Math.abs(d) < best) { best = Math.abs(d); on = w.i; }
     const c = d * wG, l = wX(c - w.W / 2), r = wX(c + w.W / 2), x = wVW / 2 - (l + r) / 2, s = (r - l) / w.W; w.s = s;
     const vis = x + (r - l) / 2 > -20 && x - (r - l) / 2 < wVW + 20; if (vis !== w.vis) { w.vis = vis; w.c.style.visibility = vis ? 'visible' : 'hidden'; }
@@ -464,7 +475,7 @@ function frame() {
   if (entered && intro < 1) intro = Math.min(1, intro + dt / 3.2);
   const ie = 1 - Math.pow(1 - intro, 3);
   const k = REDUCED ? 1 : 1 - Math.exp(-dt * 3.2);
-  qS += (target - qS) * k; pS = pOf(qS); const syS = syOf(qS); vel += ((Math.abs(pS - prevP) / Math.max(dt, 1e-3)) * 9 - vel) * (1 - Math.exp(-dt * 6)); prevP = pS;
+  qS += (target - qS) * k; pS = pOf(qS); const syS = syOf(qS); if (Math.abs(pS - prevP) > .2) prevP = pS; vel += ((Math.abs(pS - prevP) / Math.max(dt, 1e-3)) * 9 - vel) * (1 - Math.exp(-dt * 6)); prevP = pS;
   const z = zAt(pS) + (1 - ie) * 18;
   smx += (mx - smx) * (1 - Math.exp(-dt * 3)); smy += (my - smy) * (1 - Math.exp(-dt * 3));
   const sm0 = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -484,7 +495,7 @@ function frame() {
   halo.material.opacity = .3 + Math.sin(T * 1.3) * .05; const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }; const cs = 1 - .7 + sm(.9, .97, pS) * .7; core.scale.setScalar(cs);
   dustMat.uniforms.time.value = T;
 
-  updWk(pS, smx, smy); updSv(pS, dt); updSy(syS, dt); updAb(pS); updCt(pS); updHero(pS, T, dt);
+  updWk(pS, smx, smy); updSv(pS, dt, REDUCED ? (syS > .1 ? 1 : 0) : smo(0, .24, syS)); updSy(syS, dt); updAb(pS); updCt(pS); updHero(pS, T, dt);
   // ring
   shards.rotation.z = T * .08; shards.rotation.x = Math.sin(T * .15) * .25; shards.rotation.y = Math.cos(T * .12) * .25;
   // think
@@ -530,4 +541,4 @@ function frame() {
 }
 setChap(0); requestAnimationFrame(frame);
 if (!total) ready();
-window.__j = { tree, get p() { return pS; }, get q() { return qS; }, qOf, sy: (y) => (SY_P * SY_L + y * SY_X) / SY_T, demo, set: (q) => { target = q; qS = q; pS = pOf(q); } };
+window.__j = { tree, get p() { return pS; }, get q() { return qS; }, qOf, sy: qSy, demo, set: (q) => { target = q; qS = q; pS = pOf(q); } };
