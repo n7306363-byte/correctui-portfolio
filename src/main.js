@@ -15,27 +15,25 @@ const LIVE = {"turnkey": "https://www.turnkey-lender.com/", "biofor": "https://w
 const DESC = {"turnkey": ["Turnkey Lender היא ספקית בינלאומית של פתרונות אוטומציה לתעשיית ההלוואות. החברה פנתה אלינו בבקשה לעיצוב מחדש של אתר האינטרנט הראשי שלה. מטרות הפרויקט היו לשפר את עיצוב חוויית המשתמש ואת ההצגה הכללית על מנת להקל על שיעורי המרה גבוהים יותר בקרב לקוחות ולחזק את תדמית המותג."], "rite": ["RiteFlow הוא מוצר SaaS של חברת סטארט-אפ, האתר מציג מוצר טכנולוגי שמטרתו לשפר תהליכים באמצעות <strong>אנליטיקה, אוטומציה ושיתוף פעולה בין צוותים</strong>. באתר מוצגים היתרונות המרכזיים של המערכת, דוגמאות לפיצ'רים, והסבר איך המוצר יכול לעזור לארגונים לנתח נתונים, לייעל עבודה ולשפר ביצועים.", "המבנה של האתר כולל גם אזורי הסבר על הפיצ’רים, קריאות לפעולה (CTA) להורדה או יצירת קשר, והדגמה של ממשק המערכת דרך צילומי מסך של הדשבורד.", "מטרת העיצוב היה ללכת על קו נקי ומינימליסטי, שימוש בטיפוגרפיה מודרנית וגדולה ושימוש ב-כרטיסים (Cards) להצגת מידע בצורה ברורה ונקייה."], "victory": ["האתר הוא <strong>האתר הרשמי של פרויקט נדל״ן יוקרה במוסקבה בשם RC Victory Park Residences</strong> — קומפלקס מגורים גבוה איכותי בקרבת פארק “Victory Park” במוסקבה.", "האתר מציג מידע פרסומי על הדירות למכירה, עיצוב, מיקומים, תשתיות ושירותים בפרויקט, כולל מחירים, תמונות ופרטים ליצירת קשר עם סוכני הנדל״ן."], "premium": ["אתר מכר של שירות משלוחי מגשי וסלסלות פירות מעוצבים, מארזי קינוחים וסושי פירות בישראל. האתר מציע רכישה אונליין של מגוון מוצרים טריים ומתוקים שנועדו ככיבוד, מתנות או לאירוח לאירועים שונים.", "<strong>האתגר היה להכנס לשוק מגשי הפירות שרווי באתרים מאותם הסוג, תוך פחות מחודש מהרגע שהאתר עלה חברת פרימיום שילשה את ההכנסות שלה בעקבות חשיפת הלקוחות שלהם לאתר והצליחה להטביע חותם בשוק מגשי הפירות והסושי </strong>"], "pick": ["חברת PickApp הינה חברה שמתעסקת בניהול מערכי הסעות למגוון תחומים כמו מקומות עבודה, אירועים ולשוק הפרטי.", "לפני שהקמנו את האתר ומערכת הניהול החברה התנהלה דרך אפליקציית הווצאפ והכל היה מסורבל ומסובך בלי תיעודים ואפשרות לעקוב אחרי מערכי ההסעות.", "האתגר היה לאפיין ולעצב מערכת ניהול, אפליקציית ios ו Android ואתר אינטרנט ולהעביר את כלל הלקוחות להשתמש בפלטפורמות השונות.", "תוך כמה חודשים החברה הגדילה את הקפי הלקוחות והפכה להיות חברה ריווחית מה שלפני זה פחות הצליח."], "boxcar": ["באתר הזה חקרתי את עולם הרכב כדי להבין איך לגרום למשתמש הרגשה של תנועה, זרימה, דינמיקה אך גם סדר אמינות וביטחון. האתר עוצב כדי להציג רכבים, מפרטים ותמונות בצורה מושכת ומאורגנת, כך שהמשתמש ירגיש שהוא נכנס לתצוגת מכירות מרהיבה עם תחושת חזות מקצועית וברורה. השתדלתי לאזן בין מראה חזיתי מרשים (תמונות גדולות, גלריות, רקעים דינמיים) לבין קריאות וניווט פשוט כך שהלקוח יוכל להגיע בקלות לרכב שמעוניין בו, לראות תמונות, מפרט, ולהתקדם לרכישה או יצירת קשר."], "biofor": ["כמעצב (UI/UX) של אתר Biofor, שאבתי את ההשראה מעולמות הקוסמטיקה המדעית והשקיפות המדעית שהמותג מייצג.", "בממשק ובבחירות העיצוביות נתתי דגשתי על נקיון ואלגנטיות שימוש בפלטת צבעים מזוככת, מרווחים אוויריים, טיפוגרפיה עדינה וקריאות גבוהה כדי לאפשר למבקרים להתרכז בתוכן ובמסר, ולא להיות מוסחים מעודפי עיצובים.", "לביו פור היה אתר מיושן שהיה צריך לעבור מתיחת פנים משמעותית וכתוצאה מזה ההמרה באתר עלתה משמעותית והמכירות גדלו באופן ניכר."], "novo": ["בתהליך העבודה על האתר התחלתי בהבנת המותג, קהל היעד והמסר המרכזי – יצירת חוויית פרימיום שמדגישה איכות, עיצוב והתאמה אישית. לאחר מכן בניתי מבנה עמודים ברור באמצעות wireframes, כדי לייצר ניווט אינטואיטיבי והיררכיית תוכן נכונה. בשלב העיצוב גיבשתי שפה חזותית נקייה ואלגנטית, עם דגש על תמונות גדולות ואיכותיות, טיפוגרפיה מאופקת ופלטת צבעים שמחזקת תחושת יוקרה ואמינות. בהמשך חיברתי את העיצוב לפיתוח תוך התאמה מלאה למובייל, שילוב קריאות לפעולה ברורות וטפסי יצירת קשר, ולבסוף בוצעו אופטימיזציה לביצועים ו-SEO כדי להבטיח אתר מהיר, נגיש וממוקד בהמרות."], "arad": ["תיירות ערד הגיעו אלינו אחרי חיפוש נרחב אחרי סוכנות שתדע לתת מענה לדרישה שלהם להגדלת הייקף הפעילות התיירותית בערד, חשיפת האירועים המתקיימים והגדלת מחזור ממכירת כרטיסים לאטרקציות המוצעות בעיר.", "שאבתי השראה מעולם התיירות המדברי, מהמרחבים הפתוחים, מהאור של השקיעה, מהרוגע של הלילות המדבריים והשפע שבטבע כל זאת כדי להעביר את התחושה שמי שמבקר בערד לא נכנס רק לעיר, אלא למסע רגשי. בממשק עיצבתי מראה שקוף, נעים ועדין, עם דגש על חזות חזקה: תמונות רחבות בעיקר בראש הדף, צבעי אדמה חמים, רקעים דהויים להבלטת התוכן, וצבעי ניגוד עדינים שמכוונים לקריאות.", "<strong>הבנת קהל היעד וחזון התוכן</strong> – הבנתי שמטיילים יזדקקו למידע ברור על לינה, מסלולים, אטרקציות, אירועים. חשוב שהם ירגישו שאפשר \"לצאת מהתרגשות\" כבר מהעמוד הראשי.", "<strong>איפיון חוויית המשתמש (UX)</strong> – הגדרתי שעמוד הבית יקשר את המבקר במהירות לקטגוריות “לינה”, “מסלולים”, “בילוי וקולינריה” ו”אירועים”, כדי שאדם יוכל להגיע למידע שרלוונטי אליו בכמה הקלקות בודדות. ניווט פשוט, מיקומים ברורים של כפתורי קריאה לפעולה (CTA) “ראי פרטים”, “קרא עוד”, “הזמן כרטיסים.", "<strong>עיצוב חזותי (UI)</strong> – בחרתי טיפוגרפיה קריאה אך עם אופי, צבעים שמשלבים גווני קרם, חום, זהב ולבן כדי לתת חמימות, אך גם תחושת אווריריות. תמונות גדולות של נופים, קווי חלוקה שקופים, אייקונים עדינים שמסמנים מסלולים, אטרקציות ותקשורת."]};
 
 /* ---------- chapters & path ---------- */
-const CH = [
-  { s: 0.00, n: 'פתיחה' }, { s: 0.06, n: 'העבודות' }, { s: 0.55, n: 'מה אני עושה' },
-  { s: 0.855, n: 'מערכות חכמות', sy: .34 }, { s: 0.878, n: 'אודות' }, { s: 0.975, n: 'בואו נדבר' }
-];
-/* The white 'smart systems' sheet is an extra stretch of scroll inserted at SY_A. The page scroll q (0..1) covers everything;
-   p, the original journey position, stands still while the sheet is on. */
-// On desktop the three service cards share one screen, so the sheet comes in right after them (at SY_A) and p jumps to SY_R while they are faded out.
-// Phones slide the cards sideways first, so there the sheet comes in later.
-// The about page already lies under the sheet when it lifts off, so p goes on from SY_R behind it.
-const SY_R = .875, SY_X = 270, SY_L = 949; let SY_A = .815, SY_T = 0; // vh
-// the works stretch (p .06-.47) was tuned for 9 projects; keep the same scroll per project whatever their number
-const WS0 = .06, WS1 = .47, WSK = P.length / 9, WSC = (WS1 - WS0) * SY_L * (1 - WSK);
-const vOf = (p) => p * SY_L - (Math.min(WS1, Math.max(WS0, p)) - WS0) * SY_L * (1 - WSK);
-const pV = (v) => v <= WS0 * SY_L ? v / SY_L : v < WS1 * SY_L - WSC ? WS0 + (v / SY_L - WS0) / WSK : (v + WSC) / SY_L;
-const pOf = (q) => { const v = q * SY_T, o = v - vOf(SY_A); return o <= 0 ? pV(v) : o < SY_X ? (o < SY_X / 2 ? SY_A : SY_R) : SY_R + (o - SY_X) / SY_L; };
-const syOf = (q) => Math.min(1, Math.max(0, (q * SY_T - vOf(SY_A)) / SY_X));
-const qSy = (y) => (vOf(SY_A) + y * SY_X) / SY_T;
-const qOf = (p) => (p <= SY_A ? vOf(p) : p < SY_R ? vOf(SY_A) : vOf(SY_A) + SY_X + (p - SY_R) * SY_L) / SY_T;
+const CH = ['פתיחה', 'העבודות', 'מה אני עושה', 'מערכות חכמות', 'אודות', 'בואו נדבר'].map((n) => ({ n }));
+/* One continuous page: every section holds the screen for its own stretch of scroll, and between two sections there is exactly
+   one screen of scroll in which the old one leaves at the top while the next one follows right below it.
+   A row of TRK: [length in vh, p from, p to, y from, y to]; p drives the sections, y the systems demo. Even rows are the moves between
+   sections, odd rows the sections themselves; the opening screen has no stretch of its own, so the first wheel tick already moves the page. */
+const SY_R = .875, W0 = .06, W1 = .47, SV0 = .525; let SY_A = .815, SY_T = 0, TRK = [];
+const WLEN = (W1 - W0) * 949 * P.length / 9; // the same scroll per project whatever their number
+const mix = (a, b, t) => a + (b - a) * t;
+// scroll position -> { i: row, f: how far into it, p, y }
+const at = (q) => { let v = q * SY_T, i = 0; while (i < TRK.length - 1 && v >= TRK[i][0]) v -= TRK[i++][0]; const r = TRK[i], f = Math.min(1, Math.max(0, v / r[0])); return { i, f, p: mix(r[1], r[2], f), y: mix(r[3], r[4], f) }; };
+const qAt = (i, f) => (TRK.slice(0, i).reduce((a, r) => a + r[0], 0) + TRK[i][0] * f) / SY_T;
+const find = (a, b, x) => { const i = TRK.findIndex((r) => r[b] > r[a] && x >= r[a] && x <= r[b]); return i < 0 ? 1 : qAt(i, (x - TRK[i][a]) / (TRK[i][b] - TRK[i][a])); };
+const qOf = (p) => find(1, 2, p), qSy = (y) => find(3, 4, y);
+// section k (0 opening .. 5 contact): how many screens below (+) or above (-) its place it is
+const offOf = (k, a) => Math.min(1, Math.max(-1, k - (a.i % 2 ? (a.i + 1) / 2 : a.i / 2 + a.f)));
 function setTrack() {
-  const a = innerWidth > 820 ? .572 : .815; if (a === SY_A && SY_T) return false;
-  SY_A = a; SY_T = vOf(a) + SY_X + (1 - SY_R) * SY_L; $('#scroller').style.height = `${(SY_T + 101).toFixed(2)}vh`; CH.forEach((c) => { c.q = c.sy ? qSy(c.sy) : qOf(c.s); }); return true;
+  const desk = innerWidth > 820, a = desk ? .572 : .815; if (a === SY_A && SY_T) return false;
+  SY_A = a; TRK = [[100, 0, W0, 0, 0], [WLEN, W0, W1, 0, 0], [100, W1, SV0, 0, 0], [desk ? 34 : 250, SV0, a, 0, 0], [100, a, a, 0, .2], [130, a, a, .2, .8], [100, SY_R, SY_R, .8, 1], [40, SY_R, .93, 1, 1], [100, .93, .968, 1, 1], [12, .968, 1, 1, 1]];
+  SY_T = TRK.reduce((t, r) => t + r[0], 0); $('#scroller').style.height = `${(SY_T + 100).toFixed(2)}vh`; CH.forEach((c, k) => { c.q = k ? qAt(k * 2 - 1, k === 5 ? 1 : .06) : 0; }); return true;
 }
 setTrack();
 
@@ -61,7 +59,7 @@ addEventListener('scroll', readScroll, { passive: true });
 addEventListener('pointermove', (e) => { curT.x = e.clientX; curT.y = e.clientY; cur.style.opacity = e.pointerType === 'mouse' ? 1 : 0; });
 const cur = $('#cur'), curT = { x: -50, y: -50 }, curP = { x: -50, y: -50 };
 addEventListener('resize', () => {
-  const p0 = pS, y0 = syOf(qS); if (setTrack() && entered) { qS = y0 > 0 && y0 < 1 ? qSy(y0) : qOf(p0); scrollTo({ top: qS * maxScroll(), behavior: 'instant' }); } // the page got longer or shorter: stay in the same place
+  const a0 = at(qS); if (setTrack() && entered) { qS = qAt(a0.i, a0.f); scrollTo({ top: qS * maxScroll(), behavior: 'instant' }); } // the page got longer or shorter: stay in the same place
   readScroll();
 }); dispatchEvent(new Event('resize'));
 
@@ -98,8 +96,8 @@ $('#brand').addEventListener('click', (e) => { e.preventDefault(); goTo(0); });
 const sv = $('#sv'), tr = $('#tr'), svCards = [...tr.children], svDots = [...$('#sprog').children];
 const smo = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 document.querySelectorAll('#sv [data-go],#ab [data-go],#hero [data-go]').forEach((b) => b.addEventListener('click', () => goTo(CH[+b.dataset.go].q)));
-// sections hand over by fading: the old one drifts up a little, the new one settles in from below; the background never moves
-const drift = (el, before, after) => el.style.setProperty('--dy', REDUCED ? '0px' : `${((before - after) * 5).toFixed(3)}vh`);
+// puts a section o screens away from its place; returns whether any of it is on screen
+const place = (el, o) => { const on = Math.abs(o) < .9995; el.style.visibility = on ? 'visible' : 'hidden'; el.style.pointerEvents = Math.abs(o) < .5 ? 'auto' : 'none'; if (on) el.style.transform = o ? `translate3d(0,${(o * 100).toFixed(3)}%,0)` : 'none'; return on; };
 const stgs = [...document.querySelectorAll('.stg')];
 function fitStg() { stgs.forEach((s) => { const r = s.parentElement; if (r.clientWidth) s.style.setProperty('--k', Math.min(r.clientWidth / 1090, r.clientHeight / 560)); }); }
 const scls = [...document.querySelectorAll('#sv .scl')];
@@ -107,14 +105,11 @@ function fitScl() { scls.forEach((c) => { if (!c.clientHeight) return; c.classLi
   for (const k of ['c1', 'c2', 'c3', 'c4']) { if (c.scrollHeight <= c.clientHeight + 1) break; c.classList.add(k); } }); }
 addEventListener('resize', () => { fitStg(); fitScl(); }); document.fonts && document.fonts.ready.then(() => fitScl());
 const tree = initTree(sv, { REDUCED });
-function updSv(p, dt, cover) { // cover: how much of the screen the white sheet already took; once it is full the cards behind it are switched off
-  // the one dark section: the shared background darkens with it and lightens again when the systems section comes in
-  const inn = REDUCED ? (p > .5 ? 1 : 0) : smo(.492, .525, p), a = inn * (1 - cover), on = a > .004;
-  document.body.classList.toggle('insv', a > .5); sv.style.opacity = a.toFixed(3); sv.style.backgroundColor = `rgb(${[[104, 10], [72, 8], [196, 15]].map(([m, d]) => Math.round(m + (d - m) * a)).join()})`; // through violet, not grey
-  sv.style.visibility = on ? 'visible' : 'hidden'; sv.style.pointerEvents = a > .6 ? 'auto' : 'none';
-  if (inn < .02) tree.reset(); if (!on) return; drift(sv, 1 - inn, cover);
+function updSv(p, dt, o) {
+  const on = place(sv, o); document.body.classList.toggle('insv', Math.abs(o) < .5);
+  if (!on) { tree.reset(); return; }
   fitStg(); if (!scls.fitted) { fitScl(); scls.fitted = 1; }
-  if (innerWidth > 820) return tree.tick(dt, inn > .8);
+  if (innerWidth > 820) return tree.tick(dt, Math.abs(o) < .35);
   tree.off(); const t = Math.min(1, Math.max(0, (p - .545) / (.8 - .545))), f = t * (svCards.length - 1);
   tr.style.transform = `translate3d(${f * (svCards[0].offsetWidth + 40)}px,0,0)`;
   svDots.forEach((d, i) => d.classList.toggle('on', i === Math.round(f)));
@@ -122,7 +117,6 @@ function updSv(p, dt, cover) { // cover: how much of the screen the white sheet 
 /* ---------- works: asymmetric drag gallery ---------- */
 // One endless strip. Scroll and drag move it; a card's size depends only on how far it is from the middle of the screen.
 const wk = $('#wk'), wstage = $('#wstage'), wcnt = $('#wcnt'); const WN = P.length, wC = [];
-const W0 = .06, W1 = .47;
 // per project: [width, vertical shift in % of screen height, colour behind an inset screenshot]
 const WG = [[344, 0], [272, 5], [304, -4], [336, 1], [264, -8], [280, 6]];
 const W_GAP = 14, W_MIN = .24;
@@ -161,10 +155,9 @@ addEventListener('pointermove', (e) => {
 const wDrop = (e) => { if (!wDrag || e.pointerId !== wDrag.id) return; if (wMoved && performance.now() - wDrag.t < 90) wOff += Math.max(-520, Math.min(520, wDrag.v * 260)); wDrag = null; wk.classList.remove('drag'); };
 addEventListener('pointerup', wDrop); addEventListener('pointercancel', wDrop);
 wk.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); wOff -= e.deltaX / wG; wFast = 1; }, { passive: false });
-function updWk(p) {
-  const i0 = smo(.02, .045, p), o0 = smo(.474, .502, p), a = i0 * (1 - o0); drift(wk, 1 - i0, o0);
-  document.body.classList.toggle('inwk', a > .02 && p < .5); wk.style.opacity = a.toFixed(3); wk.style.visibility = a > .01 ? 'visible' : 'hidden'; wk.style.pointerEvents = a > .6 ? 'auto' : 'none';
-  if (a <= .01) { wPos = null; return; }
+function updWk(p, o) {
+  const on1 = place(wk, o); document.body.classList.toggle('inwk', Math.abs(o) < .5);
+  if (!on1) { wPos = null; for (const w of wC) if (w.vis) { w.vis = false; w.c.style.visibility = 'hidden'; } return; }
   const t = Math.min(1, Math.max(0, (p - W0) / (W1 - W0))), goal = wMid[0] + t * (wMid[WN - 1] - wMid[0]) + wOff;
   const now = performance.now(), dt = Math.min(.1, (now - (wT || now)) / 1000); wT = now;
   if (wPos === null || REDUCED) wPos = goal; else wPos += (goal - wPos) * (1 - Math.exp(-dt * (wDrag && wMoved ? 16 : wFast ? 5 : 3)));
@@ -184,11 +177,7 @@ function updWk(p) {
   if (on !== wOn) { wOn = on; const n2 = (n) => String(n).padStart(2, '0'); wcnt.innerHTML = `<b>${n2(on + 1)}</b> / ${n2(WN)}`; }
 }
 const ct = $('#ct');
-function updCt(p) {
-  const a = smo(.947, .968, p);
-  ct.style.opacity = a; ct.style.visibility = a > .01 ? 'visible' : 'hidden'; ct.style.pointerEvents = a > .6 ? 'auto' : 'none';
-  ct.style.setProperty('--t', (1 - a).toFixed(3)); document.body.classList.toggle('inct', a > .3);
-}
+function updCt(o) { place(ct, o); document.body.classList.toggle('inct', Math.abs(o) < .5); }
 const W3F_KEY = 'c7138851-c16c-450c-a30a-16ee63c821d1'; // Web3Forms public access key (delivers to the site owner's inbox)
 $('#cform').addEventListener('submit', async (e) => {
   e.preventDefault(); const f = e.target, err = $('#cferr'); const name = f.name.value.trim(), phone = f.phone.value.trim(), email = f.email.value.trim();
@@ -227,18 +216,12 @@ $('#cform').addEventListener('submit', async (e) => {
 $('#cagain').addEventListener('click', () => { const f = $('#cform'); f.classList.remove('sent'); $('#cok').hidden = true; });
 /* ---------- smart systems ---------- */
 const sy = $('#sy'), demo = initDemo(sy);
-function updSy(t, dt) {
-  const inn = REDUCED ? (t > .1 ? 1 : 0) : smo(.07, .2, t), out = REDUCED ? (t > .9 ? 1 : 0) : smo(.8, .92, t), a = inn * (1 - out), on = a > .004;
-  sy.style.visibility = on ? 'visible' : 'hidden'; sy.style.opacity = a.toFixed(3); sy.style.pointerEvents = a > .6 ? 'auto' : 'none'; document.body.classList.toggle('insy', a > .3);
-  if (!on) return; drift(sy, 1 - inn, out);
-  if (inn > .75 && out < .6) demo.tick(dt);
+function updSy(o, dt) {
+  const on = place(sy, o); document.body.classList.toggle('insy', Math.abs(o) < .5);
+  if (on && Math.abs(o) < .3) demo.tick(dt);
 }
 const ab = $('#ab');
-function updAb(p, t) { // t: the systems section before it
-  const inn = REDUCED ? (t > .9 ? 1 : 0) : smo(.84, .955, t), a = inn * (1 - smo(.935, .955, p));
-  ab.style.opacity = a; ab.style.visibility = a > .01 ? 'visible' : 'hidden'; ab.style.pointerEvents = a > .6 ? 'auto' : 'none';
-  ab.style.setProperty('--t', (1 - a).toFixed(3)); document.body.classList.toggle('inab', a > .5);
-}
+function updAb(o) { place(ab, o); document.body.classList.toggle('inab', Math.abs(o) < .5); }
 /* ---------- hero: the row of client logos changes as one wave, slot after slot ---------- */
 const hcl = $('#hcl');
 if (hcl && !REDUCED) {
@@ -256,13 +239,14 @@ if (hcl && !REDUCED) {
 const hero = $('#hero'); let hmx = 0, hmy = 0, shx = 0, shy = 0;
 addEventListener('pointermove', (e) => { hmx = e.clientX / innerWidth - .5; hmy = e.clientY / innerHeight - .5; });
 $('#enter').addEventListener('click', () => setTimeout(() => hero.classList.add('go'), 350));
-function updHero(p, t, dt) {
-  const u = smo(.002, .03, p), on = u < .996; hero.style.opacity = (1 - u).toFixed(3);
-  document.body.classList.toggle('inhero', u < .5); hero.style.visibility = on ? 'visible' : 'hidden'; hero.style.pointerEvents = u < .5 ? 'auto' : 'none';
+const hvid = $('#hvid'); let hvOn = false;
+function updHero(o, dt) {
+  const on = place(hero, o); document.body.classList.toggle('inhero', Math.abs(o) < .5);
+  const play = on && !REDUCED && hero.classList.contains('go'); // the little film of the Top Gova site runs only while it can be seen
+  if (hvid && play !== hvOn) { hvOn = play; if (play) { if (!hvid.src) hvid.src = hvid.dataset.src; const r = hvid.play(); r && r.catch(() => {}); } else hvid.pause(); }
   if (!on) return;
   const k = 1 - Math.exp(-dt * 4); shx += (hmx - shx) * k; shy += (hmy - shy) * k;
   hero.style.setProperty('--mx', shx.toFixed(4)); hero.style.setProperty('--my', shy.toFixed(4));
-  hero.style.transform = REDUCED || u < .0005 ? 'none' : `translate3d(0,${(-u * 6).toFixed(3)}vh,0)`;
 }
 /* ---------- loop ---------- */
 let T = 0, fT = 0;
@@ -270,20 +254,22 @@ function ready() {
   setPct(100); ldReady = true; $('#enter').classList.add('on');
 }
 $('#enter').addEventListener('click', () => {
-  entered = true; document.body.classList.remove('lock'); $('#loader').classList.add('out'); readScroll(); qS = target; pS = pOf(qS);
+  entered = true; document.body.classList.remove('lock'); $('#loader').classList.add('out'); readScroll(); qS = target; pS = at(qS).p;
 });
 
 function frame(now) {
   const dt = Math.min((now - (fT || now)) / 1000, .05); fT = now; T += dt;
-  qS += (target - qS) * (REDUCED ? 1 : 1 - Math.exp(-dt * 3.2)); pS = pOf(qS); const syS = syOf(qS);
-  let c = 0; for (let i = 0; i < CH.length; i++) if (qS >= CH[i].q - (CH[i].sy ? .04 : .003)) c = i; setChap(c);
+  // the works keep their slow glide; everywhere else the page follows the wheel closely
+  const slow = at(qS).i === 1; qS += (target - qS) * (REDUCED ? 1 : 1 - Math.exp(-dt * (slow ? 3.6 : 9))); if (Math.abs(target - qS) < 1e-5) qS = target;
+  const a = at(qS), o = CH.map((_, k) => offOf(k, a)); pS = a.p;
+  setChap(o.reduce((b, x, k) => (Math.abs(x) < Math.abs(o[b]) ? k : b), 0)); document.body.classList.toggle('mv', !(a.i % 2) && a.f > .03 && a.f < .97);
   $('#rp').style.height = (qS * 100) + '%';
-  updWk(pS); updSv(pS, dt, REDUCED ? (syS > .1 ? 1 : 0) : smo(.02, .16, syS)); updSy(syS, dt); updAb(pS, syS); updCt(pS); updHero(pS, T, dt);
+  updWk(pS, o[1]); updSv(pS, dt, o[2]); updSy(o[3], dt); updAb(o[4]); updCt(o[5]); updHero(o[0], dt);
   curP.x += (curT.x - curP.x) * .22; curP.y += (curT.y - curP.y) * .22; cur.style.transform = `translate(${curP.x}px,${curP.y}px)`;
   requestAnimationFrame(frame);
 }
 setChap(0); requestAnimationFrame(frame);
 if (!total) ready();
-window.__j = { tree, get p() { return pS; }, get q() { return qS; }, qOf, sy: qSy, demo, set: (q) => { target = q; qS = q; pS = pOf(q); } };
+window.__j = { tree, get p() { return pS; }, get q() { return qS; }, qOf, sy: qSy, qAt, demo, set: (q) => { target = q; qS = q; pS = at(q).p; } };
 
 ct.addEventListener('scroll', () => document.body.classList.toggle('ctsc', ct.scrollTop > 24), { passive: true });
