@@ -18,8 +18,9 @@ export function initTree(sv, { REDUCED }) {
   // everything fits one screen: title and logo row, short arms, cards, client strip. sizes come from the section, not the window (scrollbar)
   function layout() {
     W = sv.clientWidth; H = sv.clientHeight; dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr;
-    const lw = 112, lh = lw * 213 / 1345, foot = H < 760 ? 66 : 80, L = 54, max = 620, ly = 38 + Math.max(0, H - foot - max - 112) * .4;
-    logo.style.cssText = `width:${lw}px;left:${(W - lw) / 2}px;top:${ly - lh / 2}px`; h2.style.top = `${ly}px`; y0 = ly + lh / 2 + 7;
+    const lw = 132, lh = lw * 79 / 222, half = lh * .375, foot = H < 760 ? 66 : 80, L = 50, // the drawing fills the middle 75% of the file, a little low
+      max = 620, ly = 38 + Math.max(0, H - foot - max - 112) * .4;
+    logo.style.cssText = `width:${lw}px;left:${(W - lw) / 2}px;top:${ly - lh * .589}px`; h2.style.top = `${ly}px`; y0 = ly + half + 7;
     const top = y0 + L, gap = cl(W * .04 - 23, 18, 40), cw = Math.min(440, (W - 2 * cl(W * .05 - 27, 24, 60) - 2 * gap) / 3), ch = Math.min(max, H - foot - top);
     const xs = [W / 2 + cw + gap, W / 2, W / 2 - cw - gap]; cards.forEach((c, i) => { c.style.cssText = `width:${cw}px;height:${ch}px;left:${xs[i] - cw / 2}px;top:${top}px`; });
     ps.forEach((p) => { p.style.minHeight = ''; }); const ph = Math.max(...ps.map((p) => p.offsetHeight)); ps.forEach((p) => { p.style.minHeight = `${ph}px`; }); // buttons line up across the cards
