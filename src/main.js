@@ -318,7 +318,7 @@ function updSv(p, dt, cover) { // cover: how much of the screen the white sheet 
 const wk = $('#wk'), wstage = $('#wstage'), wcnt = $('#wcnt'); const WN = P.length, wC = [];
 const W0 = .06, W1 = .47;
 // per project: [width, vertical shift in % of screen height, colour behind an inset screenshot]
-const WG = [[344, 0], [272, 5, 'linear-gradient(160deg,#7c4dff,#4a1fb8)'], [304, -4], [336, 1], [264, -8], [280, 6]];
+const WG = [[344, 0], [272, 5], [304, -4], [336, 1], [264, -8], [280, 6]];
 const W_GAP = 14, W_MIN = .24;
 let wLen = 0; const wMid = WG.map(([w]) => { const m = wLen + w / 2; wLen += w + W_GAP; return m; });
 let wG = 1, wVW = 0, wVH = 0, wMob = false, wTab = []; const WSTEP = 4;
