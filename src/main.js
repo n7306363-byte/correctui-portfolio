@@ -438,13 +438,14 @@ function updAb(p) {
 const hero = $('#hero'); let hmx = 0, hmy = 0, shx = 0, shy = 0;
 addEventListener('pointermove', (e) => { hmx = e.clientX / innerWidth - .5; hmy = e.clientY / innerHeight - .5; });
 $('#enter').addEventListener('click', () => setTimeout(() => hero.classList.add('go'), 350));
+let heroFull = false;
 function updHero(p, t, dt) {
-  const a = 1 - smo(.0, .05, p);
-  hero.style.opacity = a; document.body.classList.toggle('inhero', a > .5); hero.style.visibility = a > .01 ? 'visible' : 'hidden'; hero.style.pointerEvents = a > .5 ? 'auto' : 'none';
-  if (a <= .01) return;
+  const u = smo(0, .05, p), on = u < .999; heroFull = u < .0005;
+  document.body.classList.toggle('inhero', u < .93); hero.style.visibility = on ? 'visible' : 'hidden'; hero.style.pointerEvents = u < .5 ? 'auto' : 'none';
+  if (!on) return;
   const k = 1 - Math.exp(-dt * 4); shx += (hmx - shx) * k; shy += (hmy - shy) * k;
   hero.style.setProperty('--mx', shx.toFixed(4)); hero.style.setProperty('--my', shy.toFixed(4));
-  hero.style.transform = `translate3d(0,${(-smo(0, .05, p) * 40).toFixed(1)}px,0)`;
+  const r = (Math.min(1, u * 6) * 40).toFixed(1); hero.style.transform = `translate3d(0,${(-u * 100).toFixed(3)}%,0)`; hero.style.borderRadius = `0 0 ${r}px ${r}px`;
 }
 const pc = $('#pc'); let cardIdx = -2; const c1 = document.querySelector('.c[data-c="1"]');
 function showCard(i) {
@@ -537,7 +538,7 @@ function frame() {
   curP.x += (curT.x - curP.x) * .22; curP.y += (curT.y - curP.y) * .22; cur.style.transform = `translate(${curP.x}px,${curP.y}px)`; cur.classList.toggle('big', h >= 0);
   document.body.style.cursor = h >= 0 ? 'pointer' : '';
   fin.uniforms.time.value = T; fin.uniforms.vel.value = REDUCED ? 0 : Math.min(1, vel * 0.5); fin.uniforms.fade.value = entered ? Math.min(1, intro * 2.2) : 0;
-  if (!syFull) composer.render(dt); requestAnimationFrame(frame); // nothing to draw behind the opaque white sheet
+  if (!syFull && !(heroFull && T > 3)) composer.render(dt); requestAnimationFrame(frame); // nothing to draw behind an opaque white sheet
 }
 setChap(0); requestAnimationFrame(frame);
 if (!total) ready();
