@@ -21,7 +21,7 @@ const CH = [
 ];
 /* The white 'smart systems' sheet is an extra stretch of scroll inserted at SY_A. The page scroll q (0..1) covers everything;
    p, the original journey position, stands still while the sheet is on. */
-// On desktop the three service cards share one screen, so the sheet comes in right after them (at SY_A) and p jumps to SY_R behind it, unseen.
+// On desktop the three service cards share one screen, so the sheet comes in right after them (at SY_A) and p jumps to SY_R while they are faded out.
 // Phones slide the cards sideways first, so there the sheet comes in later.
 // The about page already lies under the sheet when it lifts off, so p goes on from SY_R behind it.
 const SY_R = .875, SY_X = 270, SY_L = 949; let SY_A = .815, SY_T = 0; // vh
@@ -98,7 +98,8 @@ $('#brand').addEventListener('click', (e) => { e.preventDefault(); goTo(0); });
 const sv = $('#sv'), tr = $('#tr'), svCards = [...tr.children], svDots = [...$('#sprog').children];
 const smo = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 document.querySelectorAll('#sv [data-go],#ab [data-go],#hero [data-go]').forEach((b) => b.addEventListener('click', () => goTo(CH[+b.dataset.go].q)));
-let svOn = false;
+// sections hand over by fading: the old one drifts up a little, the new one settles in from below; the background never moves
+const drift = (el, before, after) => el.style.setProperty('--dy', REDUCED ? '0px' : `${((before - after) * 5).toFixed(3)}vh`);
 const stgs = [...document.querySelectorAll('.stg')];
 function fitStg() { stgs.forEach((s) => { const r = s.parentElement; if (r.clientWidth) s.style.setProperty('--k', Math.min(r.clientWidth / 1090, r.clientHeight / 560)); }); }
 const scls = [...document.querySelectorAll('#sv .scl')];
@@ -107,11 +108,11 @@ function fitScl() { scls.forEach((c) => { if (!c.clientHeight) return; c.classLi
 addEventListener('resize', () => { fitStg(); fitScl(); }); document.fonts && document.fonts.ready.then(() => fitScl());
 const tree = initTree(sv, { REDUCED });
 function updSv(p, dt, cover) { // cover: how much of the screen the white sheet already took; once it is full the cards behind it are switched off
-  // the one dark section: a sheet that rises over the works and is then covered by the white one
-  const inn = REDUCED ? (p > .5 ? 1 : 0) : smo(.475, .53, p), y = 1 - inn, on = cover < 1 && inn > .001;
-  document.body.classList.toggle('insv', on && y < .08 && cover < .9); document.body.classList.toggle('svtr', on && y > .02 && y < .98);
-  sv.style.visibility = on ? 'visible' : 'hidden'; sv.style.pointerEvents = on && inn > .6 ? 'auto' : 'none';
-  if (inn < .02) tree.reset(); if (!on) return; const r = Math.min(1, y * 6) * 40; sv.style.transform = y > .0001 ? `translate3d(0,${(y * 100).toFixed(3)}%,0)` : 'none'; sv.style.borderRadius = `${r}px ${r}px 0 0`;
+  // the one dark section: the shared background darkens with it and lightens again when the systems section comes in
+  const inn = REDUCED ? (p > .5 ? 1 : 0) : smo(.492, .525, p), a = inn * (1 - cover), on = a > .004;
+  document.body.classList.toggle('insv', a > .5); sv.style.opacity = a.toFixed(3); sv.style.backgroundColor = `rgb(${[[104, 10], [72, 8], [196, 15]].map(([m, d]) => Math.round(m + (d - m) * a)).join()})`; // through violet, not grey
+  sv.style.visibility = on ? 'visible' : 'hidden'; sv.style.pointerEvents = a > .6 ? 'auto' : 'none';
+  if (inn < .02) tree.reset(); if (!on) return; drift(sv, 1 - inn, cover);
   fitStg(); if (!scls.fitted) { fitScl(); scls.fitted = 1; }
   if (innerWidth > 820) return tree.tick(dt, inn > .8);
   tree.off(); const t = Math.min(1, Math.max(0, (p - .545) / (.8 - .545))), f = t * (svCards.length - 1);
@@ -161,8 +162,8 @@ const wDrop = (e) => { if (!wDrag || e.pointerId !== wDrag.id) return; if (wMove
 addEventListener('pointerup', wDrop); addEventListener('pointercancel', wDrop);
 wk.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); wOff -= e.deltaX / wG; wFast = 1; }, { passive: false });
 function updWk(p) {
-  const a = p < .53 ? smo(.008, .036, p) : 0;
-  document.body.classList.toggle('inwk', a > .02 && p < .5); wk.style.opacity = a; wk.style.visibility = a > .01 ? 'visible' : 'hidden'; wk.style.pointerEvents = a > .6 ? 'auto' : 'none';
+  const i0 = smo(.02, .045, p), o0 = smo(.474, .502, p), a = i0 * (1 - o0); drift(wk, 1 - i0, o0);
+  document.body.classList.toggle('inwk', a > .02 && p < .5); wk.style.opacity = a.toFixed(3); wk.style.visibility = a > .01 ? 'visible' : 'hidden'; wk.style.pointerEvents = a > .6 ? 'auto' : 'none';
   if (a <= .01) { wPos = null; return; }
   const t = Math.min(1, Math.max(0, (p - W0) / (W1 - W0))), goal = wMid[0] + t * (wMid[WN - 1] - wMid[0]) + wOff;
   const now = performance.now(), dt = Math.min(.1, (now - (wT || now)) / 1000); wT = now;
@@ -224,44 +225,44 @@ $('#cform').addEventListener('submit', async (e) => {
   } finally { btn.disabled = false; lbl.textContent = 'שליחה'; }
 });
 $('#cagain').addEventListener('click', () => { const f = $('#cform'); f.classList.remove('sent'); $('#cok').hidden = true; });
-/* ---------- smart systems: the sheet rises, holds, and lifts off ---------- */
+/* ---------- smart systems ---------- */
 const sy = $('#sy'), demo = initDemo(sy);
 function updSy(t, dt) {
-  const inn = REDUCED ? (t > .1 ? 1 : 0) : smo(0, .24, t), out = REDUCED ? (t > .9 ? 1 : 0) : smo(.8, 1, t), y = (1 - inn) - out, on = Math.abs(y) < .999;
-  sy.style.visibility = on ? 'visible' : 'hidden'; document.body.classList.toggle('insy', on && y < .06 && y > -.93); document.body.classList.toggle('sytr', on && Math.abs(y) > .02 && Math.abs(y) < .98);
-  if (!on) return;
-  sy.style.transform = `translate3d(0,${(y * 100).toFixed(3)}%,0)`; const r = Math.min(1, Math.abs(y) * 6) * 40; sy.style.borderRadius = y > 0 ? `${r}px ${r}px 0 0` : `0 0 ${r}px ${r}px`;
+  const inn = REDUCED ? (t > .1 ? 1 : 0) : smo(.07, .2, t), out = REDUCED ? (t > .9 ? 1 : 0) : smo(.8, .92, t), a = inn * (1 - out), on = a > .004;
+  sy.style.visibility = on ? 'visible' : 'hidden'; sy.style.opacity = a.toFixed(3); sy.style.pointerEvents = a > .6 ? 'auto' : 'none'; document.body.classList.toggle('insy', a > .3);
+  if (!on) return; drift(sy, 1 - inn, out);
   if (inn > .75 && out < .6) demo.tick(dt);
 }
 const ab = $('#ab');
-function updAb(p, t) { // t: the sheet above it; the page is uncovered as the sheet lifts, then fades into the contact page
-  const out = REDUCED ? (t > .9 ? 1 : 0) : smo(.8, 1, t), a = t > .5 ? 1 - smo(.935, .955, p) : 0;
-  ab.style.opacity = a; ab.style.visibility = a > .01 ? 'visible' : 'hidden'; ab.style.pointerEvents = a > .6 && out > .5 ? 'auto' : 'none';
-  ab.style.setProperty('--t', (1 - a * out).toFixed(3)); document.body.classList.toggle('inab', a > .5 && out > .3);
+function updAb(p, t) { // t: the systems section before it
+  const inn = REDUCED ? (t > .9 ? 1 : 0) : smo(.84, .955, t), a = inn * (1 - smo(.935, .955, p));
+  ab.style.opacity = a; ab.style.visibility = a > .01 ? 'visible' : 'hidden'; ab.style.pointerEvents = a > .6 ? 'auto' : 'none';
+  ab.style.setProperty('--t', (1 - a).toFixed(3)); document.body.classList.toggle('inab', a > .5);
 }
-/* ---------- hero: client logos take turns, one slot at a time ---------- */
+/* ---------- hero: the row of client logos changes as one wave, slot after slot ---------- */
 const hcl = $('#hcl');
 if (hcl && !REDUCED) {
-  const slots = [...hcl.children], all = [5, 7, 3, 4, 1, 8, 2, 6, 9], on = all.slice(0, slots.length), wait = all.slice(slots.length); let i = 0, busy = false;
+  const slots = [...hcl.children], all = [5, 7, 3, 4, 1, 8, 2, 6, 9], on = all.slice(0, slots.length), wait = all.slice(slots.length);
+  const STAGGER = 160, OUT = 420, CYCLE = 3600; let ready = false;
+  Promise.all(all.map((n) => { const im = new Image(); im.src = `img/cl/${n}.png`; return im.decode().catch(() => {}); })).then(() => { ready = true; });
+  const swap = (x) => { const k = slots.indexOf(x), im = x.firstElementChild; im.classList.add('hof');
+    setTimeout(() => { const n = wait.shift(); wait.push(on[k]); on[k] = n; im.src = `img/cl/${n}.png`; requestAnimationFrame(() => im.classList.remove('hof')); }, OUT); };
   setInterval(() => {
-    if (busy || document.hidden || !document.body.classList.contains('inhero') || !hero.classList.contains('go') || hcl.matches(':hover')) return;
-    const vis = slots.filter((x) => x.offsetParent), k = slots.indexOf(vis[i++ % vis.length]), old = slots[k].firstElementChild, im = new Image();
-    const n = wait.shift(); wait.push(on[k]); on[k] = n; busy = true;
-    im.alt = ''; im.width = 180; im.height = 55; im.className = 'hof'; im.src = `img/cl/${n}.png`;
-    im.decode().catch(() => {}).then(() => { slots[k].appendChild(im); im.offsetWidth; old.classList.add('hof'); im.classList.remove('hof'); setTimeout(() => { old.remove(); busy = false; }, 900); });
-  }, 1900);
+    if (!ready || document.hidden || !document.body.classList.contains('inhero') || !hero.classList.contains('go') || hcl.matches(':hover')) return;
+    slots.filter((x) => x.offsetParent).forEach((x, i) => setTimeout(() => swap(x), i * STAGGER));
+  }, CYCLE);
 }
 /* ---------- hero lens ---------- */
 const hero = $('#hero'); let hmx = 0, hmy = 0, shx = 0, shy = 0;
 addEventListener('pointermove', (e) => { hmx = e.clientX / innerWidth - .5; hmy = e.clientY / innerHeight - .5; });
 $('#enter').addEventListener('click', () => setTimeout(() => hero.classList.add('go'), 350));
 function updHero(p, t, dt) {
-  const u = smo(0, .05, p), on = u < .999; 
-  document.body.classList.toggle('inhero', u < .93); hero.style.visibility = on ? 'visible' : 'hidden'; hero.style.pointerEvents = u < .5 ? 'auto' : 'none';
+  const u = smo(.002, .03, p), on = u < .996; hero.style.opacity = (1 - u).toFixed(3);
+  document.body.classList.toggle('inhero', u < .5); hero.style.visibility = on ? 'visible' : 'hidden'; hero.style.pointerEvents = u < .5 ? 'auto' : 'none';
   if (!on) return;
   const k = 1 - Math.exp(-dt * 4); shx += (hmx - shx) * k; shy += (hmy - shy) * k;
   hero.style.setProperty('--mx', shx.toFixed(4)); hero.style.setProperty('--my', shy.toFixed(4));
-  const r = (Math.min(1, u * 6) * 40).toFixed(1); hero.style.transform = `translate3d(0,${(-u * 100).toFixed(3)}%,0)`; hero.style.borderRadius = `0 0 ${r}px ${r}px`;
+  hero.style.transform = REDUCED || u < .0005 ? 'none' : `translate3d(0,${(-u * 6).toFixed(3)}vh,0)`;
 }
 /* ---------- loop ---------- */
 let T = 0, fT = 0;
@@ -277,7 +278,7 @@ function frame(now) {
   qS += (target - qS) * (REDUCED ? 1 : 1 - Math.exp(-dt * 3.2)); pS = pOf(qS); const syS = syOf(qS);
   let c = 0; for (let i = 0; i < CH.length; i++) if (qS >= CH[i].q - (CH[i].sy ? .04 : .003)) c = i; setChap(c);
   $('#rp').style.height = (qS * 100) + '%';
-  updWk(pS); updSv(pS, dt, REDUCED ? (syS > .1 ? 1 : 0) : smo(0, .24, syS)); updSy(syS, dt); updAb(pS, syS); updCt(pS); updHero(pS, T, dt);
+  updWk(pS); updSv(pS, dt, REDUCED ? (syS > .1 ? 1 : 0) : smo(.02, .16, syS)); updSy(syS, dt); updAb(pS, syS); updCt(pS); updHero(pS, T, dt);
   curP.x += (curT.x - curP.x) * .22; curP.y += (curT.y - curP.y) * .22; cur.style.transform = `translate(${curP.x}px,${curP.y}px)`;
   requestAnimationFrame(frame);
 }
